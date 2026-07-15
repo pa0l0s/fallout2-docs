@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build 1 — The Fist (Unarmed Slayer)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.5;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:34px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:15px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:18px 0 8px;font-size:16px;letter-spacing:1px}
+  p{margin:8px 0}
+  .grid{display:grid;gap:18px}
+  .cols-2{grid-template-columns:1.05fr .95fr}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:6px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+  .stat .num{font-size:26px;color:var(--green);text-shadow:0 0 10px rgba(37,255,134,.4)}
+  .stat .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+  .special-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .special-row .abbr{width:34px;color:var(--amber);font-weight:bold}
+  .special-row .bar{flex:1;height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .special-row .fill{height:100%;background:linear-gradient(90deg,var(--dim),var(--green));box-shadow:0 0 8px rgba(37,255,134,.5)}
+  .special-row .val{width:26px;text-align:right;color:var(--green)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .chartbox{position:relative;height:340px}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  .kbd{background:var(--bg2);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--amber)}
+  @media(max-width:760px){.cols-2{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; All Builds</a><a href="build2_melee_bruiser.html">Build 2</a><a href="build3_nogifted.html">Build 3</a></nav>
+    <span class="tag">Build 01 &bull; Min-Max Meta</span>
+    <h1>THE FIST<small>UNARMED CRIT-SLAYER &bull; Gifted + Small Frame</small></h1>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="grid cols-2">
+    <div class="panel">
+      <h3 style="margin-top:0">Concept</h3>
+      <p>The textbook Fallout 2 melee monster. <span class="good">Gifted</span> pumps every stat, <span class="good">Small Frame</span> maxes Agility for <b>10 Action Points</b> at level 1. You punch things to death with the Power Fist / Mega Power Fist, stacking criticals until <span class="good">Slayer</span> turns <i>every</i> hit into a critical.</p>
+      <p><b class="warn">Strength plan:</b> start <b>ST 6</b> (unlocks Bonus HtH Damage at L3 with no drugs) &rarr; Power Armor's <b>+3 ST</b> takes you to <b>9</b>, which clears Slayer's ST 8 gate for free. No Buffout micro-management needed.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">SPECIAL Radar</h3>
+      <div class="chartbox"><canvas id="radar"></canvas></div>
+    </div>
+  </div>
+
+  <h2>SPECIAL &mdash; final values (after traits)</h2>
+  <div class="grid cols-2">
+    <div class="panel">
+      <div id="specialBars"></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:10px">Total = 48 points (base 35 + 5 creation + 7 Gifted + 1 Small Frame). Each stat capped at 10.</p>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>Stat</th><th>Val</th><th>Why</th></tr>
+        <tr><td>ST</td><td>6</td><td>Bonus HtH Damage gate; &rarr;9 in Power Armor</td></tr>
+        <tr><td>PE</td><td>6</td><td>Awareness + Better Criticals</td></tr>
+        <tr><td>EN</td><td>6</td><td>Toughness + Faster Healing + HP</td></tr>
+        <tr><td>CH</td><td>3</td><td>Dump stat; use Mentats to recruit</td></tr>
+        <tr><td>IN</td><td>8</td><td>Clears every quest dialogue; 16 skill pts/lvl</td></tr>
+        <tr><td>AG</td><td>10</td><td>Max AP, AC; gates every melee perk</td></tr>
+        <tr><td>LK</td><td>9</td><td>Crit engine + special encounters</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note"><b class="warn">IN 8 vs IN 9?</b> IN 8 clears <b>every quest and dialogue check in the game</b> &mdash; nothing story-critical needs 9. IN 9 would only add +2 skill points per level. On this crit build that point is better spent on <b>Luck 9</b>. If you're a skill-point hoarder, swap to IN 9 / LK 8.</div>
+
+  <h2>Derived stats @ Level 1</h2>
+  <div class="cards">
+    <div class="stat"><div class="num">33</div><div class="lbl">Hit Points</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Action Pts</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Armor Class</div></div>
+    <div class="stat"><div class="num">9%</div><div class="lbl">Base Crit</div></div>
+    <div class="stat"><div class="num">16</div><div class="lbl">Skill Pts/Lvl</div></div>
+    <div class="stat"><div class="num">115</div><div class="lbl">Carry (lbs)</div></div>
+  </div>
+
+  <h2>Traits</h2>
+  <p><span class="pill">Gifted</span> +1 to ALL seven stats. Downside: &minus;10% to all skills and &minus;5 skill points/level. Worth it &mdash; the raw stat gain dwarfs the skill cost, and books/use cover the rest.</p>
+  <p><span class="pill">Small Frame</span> +1 Agility (this is what buys AG 10). Downside: lower carry weight. Irrelevant &mdash; your companions haul the loot.</p>
+
+  <h2>Tag skills</h2>
+  <p><span class="pill">Unarmed</span> primary damage &mdash; Power Fist &rarr; Mega Power Fist, and the key to Slayer &amp; HtH Evade.</p>
+  <p><span class="pill">Doctor</span> unlocks <b>Living Anatomy</b> (+5 dmg/hit vs living) and Vault City training.</p>
+  <p><span class="pill">Speech</span> solves most quests &mdash; Speech, not Intelligence, is the real talking stat in FO2.</p>
+
+  <h2>Perk progression (perks every 3 levels)</h2>
+  <p style="font-size:13px">Do <b class="bad">NOT</b> take the Skilled trait &mdash; it pushes perks to every 4 levels. Gifted keeps you at every 3.</p>
+  <table>
+    <tr><th>Lvl</th><th>Perk</th><th>Req</th><th>Payoff</th></tr>
+    <tr><td>3</td><td>Bonus HtH Damage</td><td>ST 6, AG 6</td><td>+2 melee dmg/rank (take x3 over time)</td></tr>
+    <tr><td>6</td><td>More Criticals</td><td>LK 6</td><td>+5% crit chance/rank</td></tr>
+    <tr><td>9</td><td>Better Criticals</td><td>PE 6, AG 4, LK 6</td><td>+20% on the crit table &mdash; huge</td></tr>
+    <tr><td>12</td><td>Living Anatomy</td><td>Doctor 60%</td><td>+5 dmg per hit vs living creatures</td></tr>
+    <tr><td>15</td><td>Bonus HtH Attacks</td><td>AG 6</td><td>&minus;1 AP per attack &mdash; build-defining</td></tr>
+    <tr><td>18</td><td>Action Boy</td><td>AG 5</td><td>+1 AP (take x2)</td></tr>
+    <tr><td>21</td><td>Toughness</td><td>EN 6, LK 6</td><td>+10% damage resist/rank</td></tr>
+    <tr><td>24</td><td class="good">Slayer</td><td>ST 8*, AG 8, Unarmed 80%</td><td>EVERY melee hit is a critical</td></tr>
+    <tr><td>27+</td><td>HtH Evade / Lifegiver / Dodger</td><td>&mdash;</td><td>Defense &amp; survivability filler</td></tr>
+  </table>
+  <p style="font-size:12px">*Slayer's ST 8 is met by wearing Power Armor (ST 6 base + 3 = 9). The armor bonus counts toward perk requirements.</p>
+
+  <h2>How it plays</h2>
+  <p>Early game you're fragile (33 HP) &mdash; lean on <b>Sulik</b> and companions as your front line while you flank. By mid-game Better Criticals + high Luck means most hits crit for big numbers; Mega Power Fist one-shots most humans. Endgame with Slayer + Bonus HtH Attacks you take <b>5 critical punches per turn</b> and delete anything, including Enclave troopers and deathclaws.</p>
+  <div class="note"><b>Glass-cannon warning:</b> lowest HP of the three builds. Prioritize Power Armor, Toughness ranks, and never fight in the open before level 10.</div>
+
+  <footer>Fallout 2 build sheet &bull; The Fist &bull; Unarmed Crit-Slayer &bull; generated for Paolo</footer>
+</div>
+
+<script>
+const SPECIAL={ST:6,PE:6,EN:6,CH:3,IN:8,AG:10,LK:9};
+const g=getComputedStyle(document.documentElement);
+const green=g.getPropertyValue('--green').trim(), amber=g.getPropertyValue('--amber').trim(), dim=g.getPropertyValue('--dim').trim();
+// radar
+new Chart(document.getElementById('radar'),{
+  type:'radar',
+  data:{labels:Object.keys(SPECIAL),datasets:[{label:'The Fist',data:Object.values(SPECIAL),
+    fill:true,backgroundColor:'rgba(37,255,134,.22)',borderColor:green,pointBackgroundColor:amber,borderWidth:2}]},
+  options:{plugins:{legend:{display:false}},scales:{r:{min:0,max:10,ticks:{stepSize:2,color:dim,backdropColor:'transparent'},
+    grid:{color:'rgba(37,255,134,.15)'},angleLines:{color:'rgba(37,255,134,.2)'},
+    pointLabels:{color:green,font:{size:14,family:'Courier New'}}}}}
+});
+// special bars
+const abbr={ST:'ST',PE:'PE',EN:'EN',CH:'CH',IN:'IN',AG:'AG',LK:'LK'};
+document.getElementById('specialBars').innerHTML=Object.entries(SPECIAL).map(([k,v])=>
+ `<div class="special-row"><span class="abbr">${abbr[k]}</span><span class="bar"><span class="fill" style="width:${v*10}%"></span></span><span class="val">${v}</span></div>`).join('');
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

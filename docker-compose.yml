@@ -1,0 +1,26 @@
+# Fallout 2 melee-builds static site.
+# Tiny nginx:alpine container that serves ./site as static files.
+# Bound to 127.0.0.1:8085 so ONLY your host reverse proxy can reach it
+# (Cloudflare -> your nginx -> this container). Nothing is exposed publicly
+# by the container itself.
+
+services:
+  fallout-builds:
+    image: nginx:1.27-alpine
+    container_name: fallout-builds
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx-static.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8085:80"
+    # If your reverse proxy is itself a docker container on a shared network,
+    # delete the "ports" block above and uncomment the network block below,
+    # then proxy_pass to http://fallout-builds:80 from that proxy.
+    #
+    # networks:
+    #   - proxy
+    #
+# networks:
+#   proxy:
+#     external: true

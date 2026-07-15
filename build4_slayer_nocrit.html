@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build 4 — The Executioner (No-Crit-Until-Slayer)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.5;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:34px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:15px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:18px 0 8px;font-size:16px;letter-spacing:1px}
+  p{margin:8px 0}
+  .grid{display:grid;gap:18px}
+  .cols-2{grid-template-columns:1.05fr .95fr}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:6px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+  .stat .num{font-size:26px;color:var(--green);text-shadow:0 0 10px rgba(37,255,134,.4)}
+  .stat .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+  .special-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .special-row .abbr{width:34px;color:var(--amber);font-weight:bold}
+  .special-row .bar{flex:1;height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .special-row .fill{height:100%;background:linear-gradient(90deg,var(--dim),var(--green));box-shadow:0 0 8px rgba(37,255,134,.5)}
+  .special-row .val{width:26px;text-align:right;color:var(--green)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .chartbox{position:relative;height:340px}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  @media(max-width:760px){.cols-2{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; All Builds</a><a href="build1_unarmed_slayer.html">B1</a><a href="build2_melee_bruiser.html">B2</a><a href="build3_nogifted.html">B3</a><a href="build5_power_armor_rush.html">B5</a></nav>
+    <span class="tag">Build 04 &bull; Slayer Payoff</span>
+    <h1>THE EXECUTIONER<small>NO-CRIT-UNTIL-SLAYER &bull; Gifted + Small Frame &bull; 2 Companions</small></h1>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="grid cols-2">
+    <div class="panel">
+      <h3 style="margin-top:0">The core insight</h3>
+      <p><span class="good">Slayer</span> makes <b>every</b> hand-to-hand attack a guaranteed critical &mdash; and "hand-to-hand" covers <b>both Unarmed AND Melee Weapons</b>. Once you have it, crit <i>chance</i> is 100% no matter what your Luck is. So this build spends <b>zero</b> resources chasing crit chance before Slayer. No More Criticals perk, no Finesse, no Luck stacking.</p>
+      <p>Instead every stat point and perk slot goes into things that make each guaranteed crit <i>land more often and hurt more</i>: raw damage, action points, and staying alive long enough to reach level 24.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">SPECIAL Radar</h3>
+      <div class="chartbox"><canvas id="radar"></canvas></div>
+    </div>
+  </div>
+
+  <div class="note"><b class="warn">Chance vs. Quality &mdash; the one nuance.</b> Slayer gives crit <i>chance</i> (100%). It does <b>not</b> raise crit <i>quality</i> &mdash; how good each critical rolls on the crit table. Luck and the <b>Better Criticals</b> perk still improve that roll (more armor bypass, knockouts, instakills). This build keeps <b>LK 6</b> as a floor (it's really there for the Toughness perk) and treats Better Criticals as an <i>optional post-Slayer</i> pick, not an early investment. That honors "no crit chance until Slayer" while leaving the door open to sharpen crit quality later.</p></div>
+
+  <h2>SPECIAL &mdash; final values (after traits)</h2>
+  <div class="grid cols-2">
+    <div class="panel">
+      <div id="specialBars"></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:10px">Total = 48 points. Luck deliberately low; Charisma raised to <b>4</b> to field two companions.</p>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>Stat</th><th>Val</th><th>Why</th></tr>
+        <tr><td>ST</td><td>6</td><td>Bonus HtH Damage; &rarr;9 in Power Armor</td></tr>
+        <tr><td>PE</td><td>6</td><td>Awareness + Earlier Sequence</td></tr>
+        <tr><td>EN</td><td>8</td><td>Big HP pool to survive the pre-Slayer grind</td></tr>
+        <tr><td class="good">CH</td><td class="good">4</td><td>Two companions as front-line meat</td></tr>
+        <tr><td>IN</td><td>8</td><td>All quest dialogue; 16 skill pts/lvl</td></tr>
+        <tr><td>AG</td><td>10</td><td>Max AP; Slayer's AG 8 gate</td></tr>
+        <tr><td>LK</td><td>6</td><td>Floor for Toughness &mdash; NOT for crit chance</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>Derived stats @ Level 1</h2>
+  <div class="cards">
+    <div class="stat"><div class="num good">37</div><div class="lbl">Hit Points</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Action Pts</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Armor Class</div></div>
+    <div class="stat"><div class="num">6%</div><div class="lbl">Base Crit</div></div>
+    <div class="stat"><div class="num">16</div><div class="lbl">Skill Pts/Lvl</div></div>
+    <div class="stat"><div class="num good">2</div><div class="lbl">Companions</div></div>
+  </div>
+
+  <h2>Companions (CH 4 &rarr; 2 slots)</h2>
+  <p>Party size = Charisma &divide; 2, so <b>CH 4 fields two companions</b>. Great picks for a melee lead: <b>Sulik</b> (his own melee bruiser), <b>Vic</b> or <b>Cassidy</b> (ranged cover), or <b>Sulik + Cassidy</b> as the classic pair. They tank and shoot while your crit-less early character wears enemies down.</p>
+  <div class="note">Want a third? Take <b>Magnetic Personality</b> (+1 party slot) or pop <b>Mentats</b> (+1 CH) at the moment you recruit &mdash; the game checks current CH when a companion joins.</div>
+
+  <h2>Tag skills</h2>
+  <p><span class="pill">Unarmed</span> the Slayer carrier (also powers Melee Weapons crits, but Unarmed is the perk requirement).</p>
+  <p><span class="pill">Doctor</span> <b>Living Anatomy</b> (+5 flat damage vs living) &mdash; enormous on a build with no crit chance early, since it adds damage to every ordinary hit.</p>
+  <p><span class="pill">Speech</span> quests &amp; XP to reach level 24 faster.</p>
+
+  <h2>Perk progression &mdash; damage &amp; AP only until Slayer</h2>
+  <table>
+    <tr><th>Lvl</th><th>Perk</th><th>Req</th><th>Purpose</th></tr>
+    <tr><td>3</td><td>Bonus HtH Damage I</td><td>ST 6, AG 6</td><td>+2 melee damage</td></tr>
+    <tr><td>6</td><td>Bonus HtH Damage II</td><td>ST 6, AG 6</td><td>+2 damage</td></tr>
+    <tr><td>9</td><td>Bonus HtH Damage III</td><td>ST 6, AG 6</td><td>+2 damage (+6 total)</td></tr>
+    <tr><td>12</td><td>Living Anatomy</td><td>Doctor 60%</td><td>+5 damage vs living</td></tr>
+    <tr><td>15</td><td>Bonus HtH Attacks</td><td>AG 6</td><td>&minus;1 AP per attack</td></tr>
+    <tr><td>18</td><td>Action Boy I</td><td>AG 5</td><td>+1 AP</td></tr>
+    <tr><td>21</td><td>Action Boy II</td><td>AG 5</td><td>+1 AP</td></tr>
+    <tr><td>24</td><td class="good">SLAYER</td><td>ST 8*, AG 8, Unarmed 80%</td><td>100% crit on every HtH hit</td></tr>
+    <tr><td>27+</td><td>Toughness &bull; Lifegiver &bull; <span class="warn">Better Criticals (opt.)</span></td><td>&mdash;</td><td>Survivability, then crit quality</td></tr>
+  </table>
+  <p style="font-size:12px">*ST 8 satisfied by Power Armor (ST 6 + 3). Notice not one pre-Slayer perk touches crit chance &mdash; exactly the plan.</p>
+
+  <h2>How it plays</h2>
+  <p>Levels 1&ndash;23 you're a <b>volume-and-brute-force</b> fighter: no reliable crits, but +6 Bonus HtH Damage, +5 Living Anatomy, a Mega Power Fist, and up to <b>five or six attacks per turn</b> chew through anything, while two companions soak aggro. Then at level 24 <b>Slayer flips the switch</b> &mdash; every single one of those 5&ndash;6 attacks per turn becomes a critical. With EN 8 and Toughness you're also far sturdier than the glass-cannon Build 1. This is the "patient" melee build: it delays the crit fantasy but hits like a freight train the moment it arrives, and survives comfortably getting there.</p>
+
+  <footer>Fallout 2 build sheet &bull; The Executioner &bull; No-Crit-Until-Slayer &bull; generated for Paolo</footer>
+</div>
+
+<script>
+const SPECIAL={ST:6,PE:6,EN:8,CH:4,IN:8,AG:10,LK:6};
+const g=getComputedStyle(document.documentElement);
+const green=g.getPropertyValue('--green').trim(), amber=g.getPropertyValue('--amber').trim(), dim=g.getPropertyValue('--dim').trim();
+new Chart(document.getElementById('radar'),{
+  type:'radar',
+  data:{labels:Object.keys(SPECIAL),datasets:[{label:'The Executioner',data:Object.values(SPECIAL),
+    fill:true,backgroundColor:'rgba(37,255,134,.22)',borderColor:green,pointBackgroundColor:amber,borderWidth:2}]},
+  options:{plugins:{legend:{display:false}},scales:{r:{min:0,max:10,ticks:{stepSize:2,color:dim,backdropColor:'transparent'},
+    grid:{color:'rgba(37,255,134,.15)'},angleLines:{color:'rgba(37,255,134,.2)'},
+    pointLabels:{color:green,font:{size:14,family:'Courier New'}}}}}
+});
+document.getElementById('specialBars').innerHTML=Object.entries(SPECIAL).map(([k,v])=>
+ `<div class="special-row"><span class="abbr">${k}</span><span class="bar"><span class="fill" style="width:${v*10}%"></span></span><span class="val">${v}</span></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build 5 — The Ghost (Fast Power Armor Rush)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.5;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:34px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:15px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:18px 0 8px;font-size:16px;letter-spacing:1px}
+  p{margin:8px 0}
+  .grid{display:grid;gap:18px}
+  .cols-2{grid-template-columns:1.05fr .95fr}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:6px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+  .stat .num{font-size:26px;color:var(--green);text-shadow:0 0 10px rgba(37,255,134,.4)}
+  .stat .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+  .special-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .special-row .abbr{width:34px;color:var(--amber);font-weight:bold}
+  .special-row .bar{flex:1;height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .special-row .fill{height:100%;background:linear-gradient(90deg,var(--dim),var(--green));box-shadow:0 0 8px rgba(37,255,134,.5)}
+  .special-row .val{width:26px;text-align:right;color:var(--green)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .danger{border-left:3px solid var(--red);background:rgba(255,90,77,.08)}
+  .win{border-left:3px solid var(--green);background:rgba(37,255,134,.07)}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .chartbox{position:relative;height:340px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+  .steps li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--bg2)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;
+    background:rgba(37,255,134,.15);border:1px solid var(--green);border-radius:50%;color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:bold}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  @media(max-width:760px){.cols-2{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; All Builds</a><a href="build1_unarmed_slayer.html">B1</a><a href="build2_melee_bruiser.html">B2</a><a href="build3_nogifted.html">B3</a><a href="build4_slayer_nocrit.html">B4</a></nav>
+    <span class="tag">Build 05 &bull; Speed / Cheese &bull; Patrol-Dodge Tuned</span>
+    <h1>THE GHOST<small>FAST POWER ARMOR RUSH &bull; Outdoorsman + Sneak &bull; Gifted + Small Frame</small></h1>
+    <p style="margin-top:12px"><a href="build5_ghost_guide.html" style="display:inline-block;background:rgba(37,255,134,.14);border:1px solid var(--green);color:var(--green);padding:8px 16px;border-radius:5px;text-decoration:none;letter-spacing:1px">&#128214; OPEN THE EXTENDED RUN GUIDE (Arroyo &rarr; Navarro, step by step) &#9654;</a></p>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="grid cols-2">
+    <div class="panel">
+      <h3 style="margin-top:0">The one job</h3>
+      <p>Get from Arroyo to Navarro and out again wearing <b>Advanced Power Armor</b> &mdash; before the wasteland kills you. The single obstacle that matters is the <b class="bad">Enclave patrols</b> (and deathclaws) roaming the far southwest: power armor, Gauss rifles, instant death to a low-level puncher. This build is tuned around one number &mdash; <span class="good">Outdoorsman</span> &mdash; so you <i>avoid those encounters entirely</i> and never have to fight them.</p>
+      <p>You already know Navarro's spot from a prior run, so you steer straight there from memory. ST is dumped to 4 on purpose; the stolen <b>APA (+4 ST)</b> restores it to 8 and turns you into a tank.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">SPECIAL Radar</h3>
+      <div class="chartbox"><canvas id="radar"></canvas></div>
+    </div>
+  </div>
+
+  <div class="note win"><b class="good">Optimised vs. the first draft.</b> Two points moved out of Luck into <b>Endurance</b> and <b>Intelligence</b> &mdash; the two stats that feed the Outdoorsman skill and your skill-point income. Result: higher patrol-avoidance sooner, more HP if a patrol does catch you, and 20 skill points a level to slam Outdoorsman + Sneak to the ceiling fast. Luck 8 is still plenty.</div>
+
+  <h2>SPECIAL &mdash; final values (after traits)</h2>
+  <div class="grid cols-2">
+    <div class="panel">
+      <div id="specialBars"></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:10px">Total = 48 points. ST dumped to 4 &mdash; APA's +4 restores it to 8 (also clearing Slayer's ST gate later).</p>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>Stat</th><th>Val</th><th>Why</th></tr>
+        <tr><td class="warn">ST</td><td class="warn">4</td><td>Dumped; APA +4 &rarr; 8 (PA +3 &rarr; 7)</td></tr>
+        <tr><td>PE</td><td>6</td><td>Feeds Cautious Nature; Awareness/Better Crit later</td></tr>
+        <tr><td class="good">EN</td><td class="good">8</td><td>Big Outdoorsman base + HP to survive a caught patrol</td></tr>
+        <tr><td>CH</td><td>2</td><td>Solo &mdash; companions trip encounters &amp; break Sneak</td></tr>
+        <tr><td class="good">IN</td><td class="good">10</td><td>20 skill pts/lvl + max Outdoorsman base</td></tr>
+        <tr><td>AG</td><td>10</td><td>Sneak, AP to flee the encounter map, combat later</td></tr>
+        <tr><td>LK</td><td>8</td><td>Special encounters &amp; crit table &mdash; trimmed to fund EN/IN</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note"><b class="warn">Why IN 10 here?</b> Not for dialogue (IN 8 already covers everything). It's because <b>Outdoorsman's starting value is driven by Endurance + Intelligence</b>, and because 20 skill points a level lets you cap Outdoorsman and Sneak in the first handful of levels &mdash; exactly what a patrol-dodging rush needs. Pure skill economy.</div>
+
+  <h2>Derived stats @ Level 1</h2>
+  <div class="cards">
+    <div class="stat"><div class="num">35</div><div class="lbl">Hit Points</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Action Pts</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Armor Class</div></div>
+    <div class="stat"><div class="num good">20</div><div class="lbl">Skill Pts/Lvl</div></div>
+    <div class="stat"><div class="num bad">85</div><div class="lbl">Carry (lbs)</div></div>
+    <div class="stat"><div class="num">8%</div><div class="lbl">Base Crit</div></div>
+  </div>
+  <p style="font-size:12px"><b class="bad">85 lb carry</b> (ST 4 + Small Frame) is feeble until the armor lands &mdash; travel light.</p>
+
+  <h2 style="border-color:var(--red)">&#9760; Beating the Enclave patrols &mdash; the whole run</h2>
+  <div class="panel">
+    <p>On the world map every travel tick can roll a random encounter; a high <b>Outdoorsman</b> gives you a check to <b>slip away before it loads</b>. The Navarro approach is dense with Enclave patrols and deathclaws, so you want Outdoorsman as close to the ceiling as possible <i>before</i> you head southwest. Stack it like this:</p>
+    <table>
+      <tr><th>Source</th><th>Effect</th></tr>
+      <tr><td>Tag Outdoorsman</td><td>+20% now, and every skill point counts double</td></tr>
+      <tr><td class="good">Scout Handbook (Klamath)</td><td>Free permanent Outdoorsman &mdash; read it <b>early</b>, before the skill passes the book cutoff (~91%) or it's wasted</td></tr>
+      <tr><td>Skill points</td><td>20/level &mdash; dump into Outdoorsman first, Sneak second</td></tr>
+      <tr><td class="good">Survivalist perk (L3)</td><td>+25% Outdoorsman &mdash; needs EN 6, IN 6, Outdoorsman 40% (all easy here)</td></tr>
+      <tr><td>Ranger perk (L6)</td><td>+15% Outdoorsman</td></tr>
+      <tr><td>Cautious Nature perk (L3)</td><td>+3 PE in encounters &mdash; if one <i>does</i> trigger, enemies spawn farther, so you can run off the map edge</td></tr>
+      <tr><td>Pathfinder perk (L6)</td><td>&minus;25% travel time = fewer encounter rolls total</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Extra safety on the road:</b> travel along roads where possible (fewer rolls), grab the <b>Highwayman</b> car if you can (faster travel = fewer ticks exposed), and <b>save before every leg</b>. If a patrol still loads, don't fight &mdash; sprint to the encounter-map edge and exit; AG 10 gives you the AP to do it.</p>
+    <div class="note">These Outdoorsman/encounter perks are "weak" in a normal game, but for <b>this</b> run they're the point. After the heist you stop taking them and pivot to the melee perks below.</div>
+  </div>
+
+  <h2>Tag skills</h2>
+  <p><span class="pill">Outdoorsman</span> the run lives or dies here &mdash; avoid the patrols.</p>
+  <p><span class="pill">Sneak</span> slip past the power-armored guards inside Navarro (and flee encounters).</p>
+  <p><span class="pill">Unarmed</span> your combat skill for after the armor makes you strong (and for killing Chris on the way in).</p>
+  <p style="font-size:13px;color:var(--dim)">Once Outdoorsman &amp; Sneak are capped, spill points into <b>Steal / Lockpick</b> for lifting the armor.</p>
+
+  <h2>The heist, step by step</h2>
+  <ol class="steps">
+    <li><b>Escape Arroyo.</b> Beat the Temple of Trials (Unarmed handles it) and grab starting gear.</li>
+    <li><b>Klamath &mdash; grab the Scout Handbook.</b> A kid in <b>Trapper Town</b> (east Klamath) has one; steal it (no penalty if caught) and read it for free Outdoorsman. Pour level-up points into Outdoorsman, then Sneak.</li>
+    <li><b>Pick your entrance now</b> (decides whether you detour): <b>kill-Chris</b> route needs <b class="good">no pass key</b> &mdash; skip Gecko entirely. Vent-shaft route needs the <b>Blue Pass Key</b>, which is in <b>Gecko's power plant</b> (shelf by the yellow pass key) &mdash; <span class="bad">not Klamath</span> &mdash; so only detour there if you want the stealth door.</li>
+    <li><b>Drive straight to Navarro</b> &mdash; 15 squares due south of Arroyo, from memory. High Outdoorsman avoids the Enclave patrols; if one loads, run off the map edge, don't fight.</li>
+    <li><b>Get in (no San Francisco needed).</b> Simplest: <b>kill Chris</b> the gas-station attendant and use his entrance. Stealth alternative: the trapped <b>vent shaft</b> west of the gas station &rarr; Blue Pass Key opens the inner door (mind the mines and the intelligent deathclaw).</li>
+    <li><b>Infiltrate.</b> Keep Sneak high to slip past the power-armored guards and Sgt. Dornan toward the <b>barracks / armory</b>.</li>
+    <li><b>Take the armor.</b> Lift the <b>Advanced Power Armor</b> from the footlocker (Sneak past, or Steal / Lockpick). Bonus: tell <b>Quincy</b> the mechanic "Raul sent you" to view the vertibird plans and loot every locker.</li>
+    <li><b>Equip &amp; escape.</b> <b>+4 ST</b>, top-tier damage &amp; radiation resistance. Sneak out a tank.</li>
+  </ol>
+
+  <h2>Entrances &mdash; which need a detour?</h2>
+  <table>
+    <tr><th>Route</th><th>Needs SF quest?</th><th>Needs Blue Pass Key?</th><th>Notes</th></tr>
+    <tr><td class="good">Kill Chris</td><td class="good">No</td><td class="good">No</td><td>One weak k

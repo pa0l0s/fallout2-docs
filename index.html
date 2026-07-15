@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fallout 2 — Melee Build Terminal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.5;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:30px 20px 20px;text-align:center;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  h1{margin:0;font-size:38px;color:var(--green);letter-spacing:3px;text-shadow:0 0 16px rgba(37,255,134,.55)}
+  h1 small{display:block;font-size:14px;color:var(--amber);letter-spacing:4px;margin-top:8px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  p{margin:8px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  .buildgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;color:var(--text);
+    display:block;transition:.15s;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  .card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 0 20px rgba(37,255,134,.25)}
+  .card .n{font-size:12px;color:var(--dim);letter-spacing:2px}
+  .card h3{color:var(--green);margin:6px 0 4px;font-size:20px;letter-spacing:1px}
+  .card .sub{color:var(--amber);font-size:12px;letter-spacing:1px;margin-bottom:10px}
+  .card .line{font-size:12.5px;color:var(--text);margin:3px 0}
+  .card .go{margin-top:12px;color:var(--green2);font-size:12px;border-top:1px dotted var(--dim);padding-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:8px 8px;text-align:center}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:11.5px}
+  td:first-child{text-align:left;color:var(--amber)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .chartbox{position:relative;height:440px;max-width:600px;margin:0 auto}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>MELEE BUILD TERMINAL<small>FALLOUT 2 &bull; VAULT-TEC CHARACTER PLANNER &bull; 5 BUILDS</small></h1>
+</header>
+<div class="wrap">
+
+  <div class="panel">
+    <p><b class="warn">The goal:</b> a melee/unarmed Chosen One who grabs the maximum number of perks, stays smart enough for every dialogue, banks extra skill points, and hits the ST thresholds melee perks demand &mdash; starting weak and letting Power Armor's <b>+3/+4 ST</b> do the late heavy lifting.</p>
+    <p><b class="warn">Is IN 9 needed?</b> No. <b class="good">IN 8 clears every quest and dialogue check in Fallout 2.</b> Higher Intelligence only adds skill points (+2/level per point) &mdash; it never unlocks quest content past 8. So most builds use IN 8; the two skill-hungry builds (3 &amp; 5) trade it for skill economy.</p>
+    <p><b class="warn">The Slayer trick (Build 4):</b> <b class="good">Slayer makes every hand-to-hand hit a guaranteed critical &mdash; Unarmed AND Melee Weapons both.</b> So crit <i>chance</i> perks (More Criticals, Finesse) are optional; you can skip them entirely and pour everything into damage, AP and survivability until Slayer flips crits to 100%.</p>
+    <p><b class="warn">The Strength trick (all builds):</b> start low ST so Bonus HtH Damage is affordable, then wear Power Armor (ST&nbsp;+3) or Advanced Power Armor (ST&nbsp;+4) to satisfy Slayer's ST 8. The armor's Strength bonus <i>counts</i> toward perk requirements.</p>
+  </div>
+
+  <h2>Choose your character</h2>
+  <div class="buildgrid">
+    <a class="card" href="build1_unarmed_slayer.html">
+      <div class="n">BUILD 01</div><h3>THE FIST</h3><div class="sub">Unarmed Crit-Slayer</div>
+      <div class="line">Gifted + Small Frame</div>
+      <div class="line">6&nbsp;6&nbsp;6&nbsp;3&nbsp;8&nbsp;<b class="good">10</b>&nbsp;9</div>
+      <div class="line">Highest ceiling &bull; glass cannon</div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+    <a class="card" href="build2_melee_bruiser.html">
+      <div class="n">BUILD 02</div><h3>THE SLEDGE</h3><div class="sub">Melee Weapons Bruiser</div>
+      <div class="line">Gifted + Finesse</div>
+      <div class="line">6&nbsp;6&nbsp;<b class="good">7</b>&nbsp;2&nbsp;8&nbsp;<b class="good">10</b>&nbsp;8</div>
+      <div class="line">Tougher &bull; Super Sledge + crits</div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+    <a class="card" href="build3_nogifted.html">
+      <div class="n">BUILD 03</div><h3>THE WANDERER</h3><div class="sub">No-Gifted Skill Bruiser</div>
+      <div class="line">Small Frame + Finesse</div>
+      <div class="line">6&nbsp;6&nbsp;6&nbsp;2&nbsp;7&nbsp;8&nbsp;6</div>
+      <div class="line">Smoothest curve &bull; <b class="good">19 SP/lvl</b></div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+    <a class="card" href="build4_slayer_nocrit.html">
+      <div class="n">BUILD 04</div><h3>THE EXECUTIONER</h3><div class="sub">No-Crit-Until-Slayer</div>
+      <div class="line">Gifted + Small Frame</div>
+      <div class="line">6&nbsp;6&nbsp;<b class="good">8</b>&nbsp;<b class="good">4</b>&nbsp;8&nbsp;<b class="good">10</b>&nbsp;6</div>
+      <div class="line"><b class="good">2 companions</b> &bull; damage/AP focus</div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+    <a class="card" href="build5_power_armor_rush.html">
+      <div class="n">BUILD 05</div><h3>THE GHOST</h3><div class="sub">Fast Power Armor Rush</div>
+      <div class="line">Gifted + Small Frame</div>
+      <div class="line"><b class="warn">4</b>&nbsp;6&nbsp;<b class="good">8</b>&nbsp;2&nbsp;<b class="good">10</b>&nbsp;<b class="good">10</b>&nbsp;8</div>
+      <div class="line">Outdoorsman dodge &bull; steal APA early</div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+    <a class="card" href="build5_ghost_guide.html" style="border-color:var(--amber)">
+      <div class="n">FIELD MANUAL</div><h3 style="color:var(--amber)">GHOST RUN GUIDE</h3><div class="sub">Arroyo &rarr; Navarro walkthrough</div>
+      <div class="line">Village prep &bull; map directions</div>
+      <div class="line">Precise Navarro loot &amp; entry</div>
+      <div class="line">~15 squares due south</div>
+      <div class="go">OPEN &#9654;</div>
+    </a>
+  </div>
+
+  <h2>Side-by-side comparison</h2>
+  <div class="panel" style="overflow-x:auto">
+  <table>
+    <tr><th>&nbsp;</th><th>1 — Fist</th><th>2 — Sledge</th><th>3 — Wanderer</th><th>4 — Executioner</th><th>5 — Ghost</th></tr>
+    <tr><td>Traits</td><td>Gifted+SmFrame</td><td>Gifted+Finesse</td><td>SmFrame+Finesse</td><td>Gifted+SmFrame</td><td>Gifted+SmFrame</td></tr>
+    <tr><td>Weapon</td><td>Unarmed</td><td>Melee (Sledge)</td><td>Unarmed</td><td>Unarmed</td><td>Unarmed</td></tr>
+    <tr><td>ST/PE/EN</td><td>6/6/6</td><td>6/6/7</td><td>6/6/6</td><td>6/6/8</td><td>4/6/8</td></tr>
+    <tr><td>CH/IN</td><td>3/8</td><td>2/8</td><td>2/7</td><td>4/8</td><td>2/10</td></tr>
+    <tr><td>AG/LK</td><td>10/9</td><td>10/8</td><td>8/6</td><td>10/6</td><td>10/8</td></tr>
+    <tr><td>HP @ L1</td><td>33</td><td>35</td><td>33</td><td class="good">37</td><td>35</td></tr>
+    <tr><td>Action Pts</td><td class="good">10</td><td class="good">10</td><td>9</td><td class="good">10</td><td class="good">10</td></tr>
+    <tr><td>Skill pts/lvl</td><td>16</td><td>16</td><td class="good">19</td><td>16</td><td class="good">20</td></tr>
+    <tr><td>Companions</td><td>1</td><td>1</td><td>1</td><td class="good">2</td><td>0 (solo)</td></tr>
+    <tr><td>Crit-chance perks</td><td>Yes (early)</td><td>Yes (Finesse)</td><td>Yes (Finesse)</td><td class="warn">None till Slayer</td><td>Later</td></tr>
+    <tr><td>Best for</td><td>Damage ceiling</td><td>Stand &amp; trade</td><td>First run</td><td>Patient Slayer</td><td>Speed / cheese</td></tr>
+  </table>
+  </div>
+
+  <h2>All five, overlaid</h2>
+  <div class="panel"><div class="chartbox"><canvas id="allradar"></canvas></div></div>
+
+  <div class="note"><b>Quick pick:</b> strongest overall &rarr; <b class="good">Build 1 (Fist)</b>. Forgiving first run &rarr; <b class="good">Build 3 (Wanderer)</b>. Your Slayer-crit idea, done clean, with a party &rarr; <b class="good">Build 4 (Executioner)</b>. Your power-armor heist &rarr; <b class="good">Build 5 (Ghost)</b>. Build 2 is the weapon-swinger's middle path.</div>
+
+  <footer>Vault-Tec Character Planner &bull; Fallout 2 melee builds &bull; generated for Paolo &bull; year 2287</footer>
+</div>
+
+<script>
+const BUILDS={
+ 'Build 1 - Fist'      :{ST:6,PE:6,EN:6,CH:3,IN:8,AG:10,LK:9},
+ 'Build 2 - Sledge'    :{ST:6,PE:6,EN:7,CH:2,IN:8,AG:10,LK:8},
+ 'Build 3 - Wanderer'  :{ST:6,PE:6,EN:6,CH:2,IN:7,AG:8,LK:6},
+ 'Build 4 - Executioner':{ST:6,PE:6,EN:8,CH:4,IN:8,AG:10,LK:6},
+ 'Build 5 - Ghost'     :{ST:4,PE:6,EN:8,CH:2,IN:10,AG:10,LK:8}
+};
+const cols=['#25ff86','#ffb641','#ff5a4d','#4db8ff','#c98bff'];
+const gg=getComputedStyle(document.documentElement);
+const green=gg.getPropertyValue('--green').trim(), dim=gg.getPropertyValue('--dim').trim();
+const labels=Object.keys(BUILDS['Build 1 - Fist']);
+const datasets=Object.entries(BUILDS).map(function(e,i){
+  return {label:e[0],data:Object.values(e[1]),fill:true,
+    backgroundColor:cols[i]+'22',borderColor:cols[i],pointBackgroundColor:cols[i],borderWidth:2};
+});
+new Chart(document.getElementById('allradar'),{
+  type:'radar',
+  data:{labels:labels,datasets:datasets},
+  options:{plugins:{legend:{labels:{color:green,font:{family:'Courier New',size:11},boxWidth:12}}},
+    scales:{r:{min:0,max:10,ticks:{stepSize:2,color:dim,backdropColor:'transparent'},
+    grid:{color:'rgba(37,255,134,.15)'},angleLines:{color:'rgba(37,255,134,.2)'},
+    pointLabels:{color:green,font:{size:15,family:'Courier New'}}}}}
+});
+</script>
+</body>
+</html>

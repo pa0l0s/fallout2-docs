@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ghost — Rozszerzony przewodnik (Arroyo → Navarro)</title>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.55;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:32px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:14px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:20px 0 6px;font-size:17px;letter-spacing:1px}
+  p{margin:8px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:10px 0;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .danger{border-left:3px solid var(--red);background:rgba(255,90,77,.08)}
+  .win{border-left:3px solid var(--green);background:rgba(37,255,134,.07)}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  ul{margin:8px 0 8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+  .steps li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--bg2)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;
+    background:rgba(37,255,134,.15);border:1px solid var(--green);border-radius:50%;color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:bold}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  .src{font-size:12px;color:var(--dim)}
+  .src a{color:var(--green2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; Wszystkie buildy</a><a href="build5_power_armor_rush.html">&#9664; The Ghost (staty)</a></nav>
+    <span class="tag">Rozszerzony podręcznik polowy</span>
+    <h1>THE GHOST &mdash; PRZEWODNIK<small>ARROYO &rarr; NAVARRO &bull; UKRADNIJ ADVANCED POWER ARMOR</small></h1>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="panel win">
+    <b class="good">Bieg w jednym zdaniu:</b> Temple &rarr; Arroyo (naostrz spear, darmowe leczenie, gotówka) &rarr; Klamath (zgarnij <b>Scout Handbook</b>, wymaksuj Outdoorsman i Sneak) &rarr; jedź <b>~15 pól prosto na południe</b> do Navarro &rarr; przegadaj Chrisa &rarr; <b>klapa za nim</b> &rarr; szatnia na północnym zachodzie &rarr; <b>Advanced Power Armor</b> &rarr; wyjdź jako tank. <span class="warn">Bez San Francisco, bez Gecko, bez Blue Pass Key.</span>
+  </div>
+
+  <h2>&#128506; Gdzie jest Navarro? (kierunki na mapie)</h2>
+  <div class="panel">
+    <p>Navarro leży <b>piętnaście pól prosto na południe od Arroyo</b>, na dalekim <b>zachodnim wybrzeżu</b>. Arroyo jest już przypięte do północno-zachodniej krawędzi mapy świata, więc podróż to w zasadzie <b>prosto w dół</b> &mdash; trzymaj się lewej (zachodniej) linii brzegowej i idź na południe. Bez istotnego odchylenia w bok; za bardzo na zachód to ocean, za bardzo na wschód to zejście z drogi przybrzeżnej.</p>
+    <img src="https://fallout.fandom.com/wiki/Special:FilePath/FO2_WorldMap.jpg" alt="Mapa świata Fallout 2 (Fallout Wiki)" loading="lazy" style="width:100%;max-width:660px;display:block;margin:6px auto 4px;border:1px solid var(--line);border-radius:6px">
+    <p style="font-size:12px;color:var(--dim);text-align:center;margin:0 0 14px">Mapa świata Fallout 2 (źródło: <a href="https://fallout.fandom.com/wiki/World_map" target="_blank" rel="noopener" style="color:var(--green2)">Fallout Wiki</a>). Arroyo jest w lewym górnym rogu; Navarro leży na zachodnim wybrzeżu na południe. Schemat poniżej pokazuje linię prosto na południe.</p>
+    <svg viewBox="0 0 520 300" width="100%" style="max-width:520px;display:block;margin:6px auto;background:#06180d;border:1px solid var(--line);border-radius:6px">
+      <rect x="0" y="0" width="60" height="300" fill="rgba(37,120,255,.08)"/>
+      <line x1="60" y1="0" x2="60" y2="300" stroke="#1c6fb0" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="8" y="150" fill="#3a8fd0" font-size="10" font-family="Courier New" transform="rotate(-90 14,150)">PACYFIK / ZACH. WYBRZEŻE</text>
+      <circle cx="95" cy="40" r="7" fill="#25ff86"/>
+      <text x="108" y="38" fill="#25ff86" font-size="13" font-family="Courier New">ARROYO  (START)</text>
+      <text x="108" y="52" fill="#0f7a45" font-size="10" font-family="Courier New">daleki NW róg</text>
+      <line x1="95" y1="50" x2="95" y2="205" stroke="#ffb641" stroke-width="2" stroke-dasharray="6 5"/>
+      <polygon points="95,215 90,203 100,203" fill="#ffb641"/>
+      <text x="112" y="130" fill="#ffb641" font-size="12" font-family="Courier New">~15 pól</text>
+      <text x="112" y="145" fill="#ffb641" font-size="12" font-family="Courier New">PROSTO NA POŁUDNIE &darr;</text>
+      <circle cx="95" cy="222" r="7" fill="#ff5a4d"/>
+      <text x="108" y="220" fill="#ff5a4d" font-size="13" font-family="Courier New">NAVARRO</text>
+      <text x="108" y="234" fill="#0f7a45" font-size="10" font-family="Courier New">przybrzeżny posterunek Enclave</text>
+      <circle cx="95" cy="275" r="5" fill="#4db8ff"/>
+      <text x="108" y="279" fill="#4db8ff" font-size="11" font-family="Courier New">San Francisco (dalej na południe — pomijasz)</text>
+      <text x="330" y="150" fill="#0f7a45" font-size="10" font-family="Courier New" text-anchor="middle">(reszta Nowej Kalifornii — wschód)</text>
+    </svg>
+    <div class="note"><b class="warn">Zastrzeżenie o znaczniku:</b> na świeżej instalacji ikona Navarro zapala się dopiero po wzięciu zlecenia na plany vertibirda w San Francisco. Robiłeś to już wcześniej, więc Twoja wersja pozwala trafić na to pole z pamięci &mdash; kieruj się w to miejsce. Jeśli dana wersja nie pozwala wejść, 60-sekundowa rozmowa z Matthew w SF to włącza; reszta poniżej bez zmian.</div>
+  </div>
+
+  <h2>&#9873; Zanim ruszysz: gotowość postaci</h2>
+  <div class="panel">
+    <p>Pełna karta na <a href="build5_power_armor_rush.html" style="color:var(--green)">stronie staty The Ghost</a>. Szybki check przed drogą:</p>
+    <ul>
+      <li><b>Traity:</b> Gifted + Small Frame &bull; <b>SPECIAL</b> ST 4 / PE 6 / EN 8 / CH 2 / IN 10 / AG 10 / LK 8</li>
+      <li><b>Umiejętności tagowane:</b> <span class="pill">Outdoorsman</span> <span class="pill">Sneak</span> <span class="pill">Unarmed</span></li>
+      <li><b>Cel przed wyruszeniem na południe:</b> Outdoorsman jak najwyżej (<b>90%+</b> idealnie), Sneak <b>~80%+</b>. Weź <b>Survivalist</b> (+25% Outdoorsman) na 3. poziomie.</li>
+      <li><b>Broń melee w ręku:</b> Sharpened Spear (Arroyo) i/lub Spiked/Brass Knuckles &mdash; <b class="bad">w Navarro nic nie zgarniesz</b> (patrz sekcja o loocie).</li>
+      <li><b>Zużywalne:</b> Stimpaki, Healing Powder, kilka Rad-X; gumowe buty, jeśli zaglądasz do Toxic Caves.</li>
+    </ul>
+  </div>
+
+  <h2>&#127968; Przygotowanie wioska po wiosce</h2>
+
+  <h3>1 &bull; Temple of Trials</h3>
+  <div class="panel">
+    <ul>
+      <li><b>Zapisuj bez przerwy</b> &mdash; przed stadami skorpionów, przed rozbrajaniem pułapek, przed Cameronem.</li>
+      <li>Postać <b>Unarmed/Melee</b> przechodzi to z łatwością. Zgarnij <b>spear</b> i loot.</li>
+      <li><b>Cameron</b> (ostatni test) &mdash; trzy opcje: przegadaj, przemknij/otwórz zamek, albo <b>walcz wręcz za 300 XP</b>. Walka to darmowe XP dla pięściarza.</li>
+      <li><span class="warn">Uwaga o bugu:</span> weź <b>trening od Camerona</b>, zanim w ogóle porozmawiasz z Hakuninem, inaczej go tracisz.</li>
+    </ul>
+  </div>
+
+  <h3>2 &bull; Arroyo</h3>
+  <div class="panel">
+    <ul>
+      <li>Pogadaj ze <b>Starszą</b> po questy, <b>Vic's Water Flask</b> i <b>$152</b> (tylko przy Intelligence &ge; 4 &mdash; masz 10, więc git).</li>
+      <li><b>Naostrz spear:</b> zapytaj <b>Mynoca</b> przy moście o jego spear (wymaga PE 6 &mdash; masz 6) &rarr; wysyła Cię po <b>Flint</b>. Zdobądź go od ciotki <b>Morlis</b> za <b>3 Healing Powder</b> (albo barter/Speech). <b>Trik:</b> najpierw wyrzuć wszystkie speary, wtedy Mynoc da Ci nowy <i>i</i> go naostrzy &mdash; skończysz z dwoma. <b>Sharpened Spear</b> to solidna wczesna broń melee.</li>
+      <li><b>Hakunin</b> leczy do pełna i usuwa truciznę <b>za darmo, o każdej porze</b> &mdash; o ile karma nie jest ujemna. <b class="bad">Nie używaj Steal na wędrujących wieśniakach</b> (nawet udany test bez zabrania czegokolwiek zbija karmę i może zablokować leczenie Hakunina).</li>
+      <li>Darmowe XP/gotówka: <b>napraw studnię Feargusa</b> (Repair, 100 XP, działa przy każdym poziomie), zgarnij <b>$100 w chacie ciotki Morlis</b> i wyczyść <b>rośliny w ogrodzie Hakunina</b> / znajdź <b>psa Nagora, Smoke</b>.</li>
+    </ul>
+  </div>
+
+  <h3>3 &bull; Klamath &mdash; kluczowy przystanek</h3>
+  <div class="panel">
+    <ul>
+      <li><b class="good">Scout Handbook</b> &mdash; dzieciak w <b>Trapper Town</b> (wschodni Klamath) ma jeden. <b>Ukradnij</b> (bez kary nawet gdy przyłapany) i <b>przeczytaj wcześnie</b>, by podbić Outdoorsman &mdash; książki przestają działać, gdy umiejętność przekroczy ~91%, więc nie czekaj.</li>
+      <li><b>Podbij kilka poziomów</b> na szczurach, gekonach i skorpionach, żeby punkty w tagowany Outdoorsman i Sneak weszły, a Ty dobił do <b>3. poziomu</b> na <b>Survivalist</b>. Wrzucaj punkty: najpierw Outdoorsman, potem Sneak.</li>
+      <li>Zgarnij tanie <b>Brass / Spiked Knuckles</b> u lokalnych handlarzy jako broń wręcz na drugą rękę.</li>
+      <li><b>Opcjonalny towarzysz:</b> Sulik to świetne mięso melee, ale niskopoziomowy towarzysz wywołuje spotkania i ginie od patroli &mdash; <b>pomiń go na skradankowy skok</b> (zrekrutuj później).</li>
+    </ul>
+  </div>
+
+  <h3>4 &bull; Opcjonalne objazdy (pomiń dla czystego speedu)</h3>
+  <div class="panel">
+    <table>
+      <tr><th>Miejsce</th><th>Po co się zatrzymać</th><th>Werdykt dla biegu</th></tr>
+      <tr><td>Toxic caves (na N od Klamath)</td><td>XP z gekonów + kasa z Gecko Skinning (uratuj Smileya). Wymaga <b>gumowych butów</b> na szlam. Głęboki bunkier jest <b>na późną grę</b> (50 Lockpick / 60 Repair) &mdash; brak wczesnego Power Fista.</td><td class="warn">Opcjonalne XP/kasa</td></tr>
+      <tr><td>The Den</td><td>Kup Stimpaki/Super Stimpaki, może Power Fista u handlarza; uwolnij Vica do Repair.</td><td class="warn">Opcjonalne zaopatrzenie</td></tr>
+      <tr><td>Gecko</td><td><b>Blue Pass Key</b> w elektrowni (półka przy żółtym kluczu).</td><td class="good">Pomiń &mdash; klapa nie wymaga klucza</td></tr>
+    </table>
+    <div class="note">Wejście przez klapę za Chrisem oznacza, że <b>nie</b> potrzebujesz Blue Pass Key, więc <b>Gecko jest całkowicie opcjonalne</b>. Po klucz idź tylko, jeśli chcesz drzwi z deathclawem lub trasę przez szyb.</div>
+  </div>
+
+  <h2>&#9760; Marsz na południe &mdash; unik patroli Enclave</h2>
+  <div class="panel">
+    <ul>
+      <li>Przy wysokim Outdoorsman większość spotkań na mapie auto-unika. <b>Zapisuj przed każdym etapem.</b></li>
+      <li>Jeśli patrol albo deathclaw jednak się załaduje, <b>nie walcz</b> &mdash; biegnij na krawędź mapy spotkania i wyjdź (AG 10 daje na to ruch). <b>Cautious Nature</b> sprawia, że wrogowie pojawiają się dalej, dając miejsce na ucieczkę.</li>
+      <li>Podróż jest szybsza (mniej losowań) z <b>Highwaymanem</b> i po drogach &mdash; oba opcjonalne.</li>
+    </ul>
+  </div>
+
+  <h2>&#128272; Navarro &mdash; skok, precyzyjnie</h2>
+  <div class="panel">
+    <ol class="steps">
+      <li><b>Na stacji rozbrój Chrisa.</b> Powiedz mu, że "tylko się rozglądasz", a Cię przepuści. <b class="bad">NIE</b> pytaj o Brotherhood ani plany vertibirda i <b class="bad">NIE</b> bierz towarzyszy &mdash; jedno i drugie budzi jego podejrzenia. Jeśli zrobi się wrogi, <b>zabij go szybko, zanim zaalarmuje bazę</b>.</li>
+      <li><b>Użyj klapy.</b> W <b>szopie za Chrisem</b> jest klapa prosto do podziemi &mdash; najłatwiejsze wejście, bez <b>Blue Pass Key</b>.</li>
+      <li><b>Idź do szatni na północnym zachodzie.</b> W podziemiach skręć na północny zachód do szatni. W środku: <b class="good">Advanced Power Armor</b> plus stos dóbr, w tym <b>Blue Memory Module</b>, stimpaki i amunicja. Jeśli wyglądasz jak rekrut (bez drużyny, nie spłoszyłeś Chrisa), personel Cię ignoruje.</li>
+      <li><b>Załóż od razu.</b> Nałóż <b>Advanced Power Armor</b>: <b>+4 ST</b> (Twoje ST 4 &rarr; 8), najlepsze DR w grze i mocna odporność na promieniowanie. Jesteś teraz tankiem &mdash; a ST 8 znaczy, że <b>Slayer</b> odblokowuje się później samym noszeniem tego pancerza.</li>
+      <li><b>Wyjdź.</b> Wróć skradaniem do klapy i wyjdź. Zadanie wykonane &mdash; jesteś opancerzony dekady przed czasem.</li>
+    </ol>
+  </div>
+
+  <h2>&#9876; O tej "dobrej broni melee/H2H" w Navarro</h2>
+  <div class="panel danger">
+    <p><b class="bad">Navarro nie da Ci broni melee.</b> To baza Enclave &mdash; arsenał to <b>broń energetyczna i power armor</b>, nie pięści i ostrza. Co tu faktycznie jest:</p>
+    <ul>
+      <li><b class="good">Advanced Power Armor</b> &mdash; prawdziwa nagroda. Zgarnij.</li>
+      <li><b>Blue Memory Module</b> + stimpaki, amunicja, drobny sprzęt w szatni.</li>
+      <li>Legendarny <b>YK42B Pulse Rifle</b> to broń <i>energetyczna</i> i <b>nie zgarniasz go tutaj</b> &mdash; to <b>nagroda Brotherhood w San Francisco</b> za oddanie planów vertibirda (opcjonalne i poza trasą buildu melee).</li>
+    </ul>
+    <p><b>Przynieś więc własną broń wręcz:</b> <b>Sharpened Spear</b> (Melee) albo <b>Spiked Knuckles</b> (Unarmed) zgarnięte wcześnie. W APA z ST 8 nawet one biją mocno; przesiądź się na <b>Power Fist &rarr; Mega Power Fist</b> później (New Reno, Sierra Army Depot, San Francisco), gdy będziesz szedł po Slayera.</p>
+  </div>
+
+  <h2>&#10022; Opcjonalne bonusy z Navarro (tylko jeśli chcesz)</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Bonus</th><th>Jak</th><th>Koszt/zysk</th></tr>
+      <tr><td>Plany vertibirda</td><td>Weź quest na plany, zapytaj technika, kto je trzyma, potem powiedz <b>Quincy'emu</b> "przysłał mnie technik" (obwiń <b>Raula</b> za ich rywalizację) &rarr; otworzy szafkę.</td><td>Oddaj BoS w SF &rarr; <b>Pulse Rifle + ulepszenia staty + ~25k XP</b></td></tr>
+      <tr><td>Tanker FOB</td><td>Od komendanta bazy &mdash; Speech przy jego strażniku ("zabezpieczam klucz do tankowca") albo trik z "ekipą sprzątającą", potem loot z jego szafki.</td><td>Potrzebne tylko na końcowy Oil Rig</td></tr>
+      <tr><td>Towarzysz K-9</td><td>Weź quest od Dr. Schrebera; zabierz K-9 Motivator za Raulem; użyj na psie.</td><td>Lojalny robo-pies, który nie alarmuje bazy</td></tr>
+    </table>
+    <p class="src">Te bonusy ciągną Cię w pętlę San Francisco / pełnej gry. Dla czystego skoku po pancerz pomiń je &mdash; weź APA i idź.</p>
+  </div>
+
+  <h2>&#9654; Po skoku</h2>
+  <div class="panel">
+    <p>Przestań brać perki Outdoorsman. W APA i z ST 8 zejdź się w potwora melee: <b>Bonus HtH Damage</b>, <b>Bonus HtH Attacks</b>, <b>Living Anatomy</b>, a potem <b>Slayer</b> na 24. poziomie. Kup <b>Power Fista / Mega Power Fista</b>, zrekrutuj towarzyszy (Mentats, by podbić Charisma, jeśli trzeba), a reszta pustkowia to formalność &mdash; przeskoczyłeś czterdzieści poziomów progresji sprzętu w jedno popołudnie.</p>
+  </div>
+
+  <footer>
+    Podręcznik polowy Fallout 2 &bull; Przewodnik The Ghost &bull; wygenerowano dla Paolo<br>
+    <span class="src">Źródła: Nearly Ultimate Fallout 2 Guide (lemmings19) &bull; GameBanshee Navarro &bull; Fallout Wiki: Navarro, Toxic caves, Blue Pass Key, Scout Handbook.</span>
+  </footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

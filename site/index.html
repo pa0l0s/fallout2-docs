@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fallout 2 Melee Builds</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var lang;
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'pl' || saved === 'en') { lang = saved; }
+  } catch (e) {}
+  if (!lang) {
+    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    lang = nav.indexOf('pl') === 0 ? 'pl' : 'en';
+  }
+  location.replace(lang + '/index.html');
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=en/index.html">
+<style>body{background:#04120a;color:#8dffbf;font-family:'Courier New',monospace;text-align:center;padding:60px}
+a{color:#25ff86}</style>
+</head>
+<body>
+  Redirecting to your language&hellip; &nbsp;
+  <a href="en/index.html">English</a> &nbsp;/&nbsp; <a href="pl/index.html">Polski</a>
+</body>
+</html>

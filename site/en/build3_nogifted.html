@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build 3 — The Wanderer (No-Gifted Skill Bruiser)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.5;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:34px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:15px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:18px 0 8px;font-size:16px;letter-spacing:1px}
+  p{margin:8px 0}
+  .grid{display:grid;gap:18px}
+  .cols-2{grid-template-columns:1.05fr .95fr}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:6px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+  .stat .num{font-size:26px;color:var(--green);text-shadow:0 0 10px rgba(37,255,134,.4)}
+  .stat .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+  .special-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .special-row .abbr{width:34px;color:var(--amber);font-weight:bold}
+  .special-row .bar{flex:1;height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .special-row .fill{height:100%;background:linear-gradient(90deg,var(--dim),var(--green));box-shadow:0 0 8px rgba(37,255,134,.5)}
+  .special-row .val{width:26px;text-align:right;color:var(--green)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .chartbox{position:relative;height:340px}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  @media(max-width:760px){.cols-2{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; All Builds</a><a href="build1_unarmed_slayer.html">Build 1</a><a href="build2_melee_bruiser.html">Build 2</a></nav>
+    <span class="tag">Build 03 &bull; No-Gifted Variant</span>
+    <h1>THE WANDERER<small>SKILL-RICH MELEE &bull; Small Frame + Finesse (NO Gifted)</small></h1>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="grid cols-2">
+    <div class="panel">
+      <h3 style="margin-top:0">Concept &mdash; the honest character</h3>
+      <p>You asked for a variant <b>not locked to Gifted</b>. This is it. Dropping Gifted costs you ~7 SPECIAL points, but you shed its two penalties: <b>no &minus;10% to skills</b> and <b>no &minus;5 skill points/level</b>. The result is a character with <span class="good">higher starting skills</span> and <span class="good">19 skill points per level</span> &mdash; the smoothest early game of the three, ideal for a first serious melee run or a more role-played hero.</p>
+      <p><b class="warn">Strength plan:</b> unchanged &mdash; <b>ST 6</b> start, Power Armor &rarr; ST 9 for late perks.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">SPECIAL Radar</h3>
+      <div class="chartbox"><canvas id="radar"></canvas></div>
+    </div>
+  </div>
+
+  <h2>SPECIAL &mdash; final values (after traits)</h2>
+  <div class="grid cols-2">
+    <div class="panel">
+      <div id="specialBars"></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:10px">Total = 41 points (base 35 + 5 creation + 1 Small Frame). No Gifted, so the numbers are lower &mdash; but every skill point works harder.</p>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>Stat</th><th>Val</th><th>Why</th></tr>
+        <tr><td>ST</td><td>6</td><td>Bonus HtH Damage; &rarr;9 in Power Armor</td></tr>
+        <tr><td>PE</td><td>6</td><td>Awareness + Better Criticals</td></tr>
+        <tr><td>EN</td><td>6</td><td>Toughness + HP</td></tr>
+        <tr><td>CH</td><td>2</td><td>Dump; Mentats to recruit</td></tr>
+        <tr><td>IN</td><td>7</td><td>Still clears quests; 19 skill pts/lvl</td></tr>
+        <tr><td>AG</td><td>8</td><td>9 AP; enough for Slayer &amp; Bonus HtH Attacks</td></tr>
+        <tr><td>LK</td><td>6</td><td>Min for More/Better Criticals + Toughness</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note"><b class="warn">Why AG 8 is fine without Gifted.</b> AG 8 still meets the two gates that matter: <b>Slayer</b> (AG 8) and <b>Bonus HtH Attacks</b> (AG 6). You start at 9 AP, and a single <b>Action Boy</b> perk brings you to 10 &mdash; matching the Gifted builds in combat by mid-game. The only permanent losses are 2 Armor Class and a slightly slower level-1.</div>
+
+  <h2>Derived stats @ Level 1</h2>
+  <div class="cards">
+    <div class="stat"><div class="num">33</div><div class="lbl">Hit Points</div></div>
+    <div class="stat"><div class="num">9</div><div class="lbl">Action Pts</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">Armor Class</div></div>
+    <div class="stat"><div class="num">16%</div><div class="lbl">Base Crit*</div></div>
+    <div class="stat"><div class="num good">19</div><div class="lbl">Skill Pts/Lvl</div></div>
+    <div class="stat"><div class="num">115</div><div class="lbl">Carry (lbs)</div></div>
+  </div>
+  <p style="font-size:12px">*6% Luck + 10% Finesse. Note the <b class="good">19 skill points/level</b> &mdash; three more than either Gifted build, every single level.</p>
+
+  <h2>The trade-off, visualized</h2>
+  <div class="panel"><div class="chartbox" style="height:300px"><canvas id="compare"></canvas></div>
+  <p style="font-size:12px;color:var(--dim)">Gifted build (Build 1) vs this no-Gifted build. Gifted wins on raw attributes; this build wins on skill economy and early-game competence.</p></div>
+
+  <h2>Traits</h2>
+  <p><span class="pill">Small Frame</span> +1 Agility (gets you to AG 8 affordably). Minor carry-weight penalty.</p>
+  <p><span class="pill">Finesse</span> +10% crit chance &mdash; partly compensates for the lower Luck 6.</p>
+  <p style="font-size:13px;color:var(--dim)">Alt: swap Small Frame for <b>Fast Metabolism</b> (+2 healing rate) if you'd rather heal faster than swing faster, or run <b>no second trait</b> at all for the purest character.</p>
+
+  <h2>Tag skills</h2>
+  <p><span class="pill">Unarmed</span> primary &mdash; and thanks to no Gifted penalty it starts ~10% higher, so you hit hard from level 1.</p>
+  <p><span class="pill">Doctor</span> Living Anatomy + healing.</p>
+  <p><span class="pill">Speech</span> quests &amp; XP &mdash; and with more skill points you can actually afford to keep it high alongside Unarmed.</p>
+
+  <h2>Perk progression (perks every 3 levels)</h2>
+  <table>
+    <tr><th>Lvl</th><th>Perk</th><th>Req</th><th>Payoff</th></tr>
+    <tr><td>3</td><td>Bonus HtH Damage</td><td>ST 6, AG 6</td><td>+2 melee dmg/rank</td></tr>
+    <tr><td>6</td><td>More Criticals</td><td>LK 6</td><td>+5% crit/rank</td></tr>
+    <tr><td>9</td><td>Better Criticals</td><td>PE 6, AG 4, LK 6</td><td>+20% crit table</td></tr>
+    <tr><td>12</td><td>Action Boy</td><td>AG 5</td><td>+1 AP &rarr; 10 AP</td></tr>
+    <tr><td>12</td><td>Living Anatomy</td><td>Doctor 60%</td><td>+5 dmg vs living</td></tr>
+    <tr><td>15</td><td>Bonus HtH Attacks</td><td>AG 6</td><td>&minus;1 AP per attack</td></tr>
+    <tr><td>18</td><td>Toughness</td><td>EN 6, LK 6</td><td>+10% DR/rank</td></tr>
+    <tr><td>24</td><td class="good">Slayer</td><td>ST 8*, AG 8, Unarmed 80%</td><td>Every hit is a critical</td></tr>
+  </table>
+  <p style="font-size:12px">*ST 8 met by Power Armor (6 base + 3). AG 8 already satisfied at creation &mdash; no Gifted needed for Slayer.</p>
+
+  <h2>How it plays</h2>
+  <p>The most beginner-friendly of the three. Higher starting skills mean you're competent immediately instead of limping through the first ten levels while Gifted's penalty bites. Slightly lower attribute ceiling, but the extra 3 skill points/level let you max Unarmed <i>and</i> Doctor <i>and</i> Speech comfortably. By endgame it reaches the same Slayer payoff &mdash; just with a smoother road there.</p>
+  <div class="note"><b>Bottom line:</b> Build 1 has the higher ceiling; Build 3 has the gentler curve. If you love min-maxing, take Gifted. If you want to actually enjoy the early game and talk your way through quests, this is your character.</div>
+
+  <footer>Fallout 2 build sheet &bull; The Wanderer &bull; No-Gifted Skill Bruiser &bull; generated for Paolo</footer>
+</div>
+
+<script>
+const SPECIAL={ST:6,PE:6,EN:6,CH:2,IN:7,AG:8,LK:6};
+const GIFTED={ST:6,PE:6,EN:6,CH:3,IN:8,AG:10,LK:9};
+const g=getComputedStyle(document.documentElement);
+const green=g.getPropertyValue('--green').trim(), amber=g.getPropertyValue('--amber').trim(), dim=g.getPropertyValue('--dim').trim();
+new Chart(document.getElementById('radar'),{
+  type:'radar',
+  data:{labels:Object.keys(SPECIAL),datasets:[{label:'The Wanderer',data:Object.values(SPECIAL),
+    fill:true,backgroundColor:'rgba(37,255,134,.22)',borderColor:green,pointBackgroundColor:amber,borderWidth:2}]},
+  options:{plugins:{legend:{display:false}},scales:{r:{min:0,max:10,ticks:{stepSize:2,color:dim,backdropColor:'transparent'},
+    grid:{color:'rgba(37,255,134,.15)'},angleLines:{color:'rgba(37,255,134,.2)'},
+    pointLabels:{color:green,font:{size:14,family:'Courier New'}}}}}
+});
+new Chart(document.getElementById('compare'),{
+  type:'bar',
+  data:{labels:Object.keys(SPECIAL),datasets:[
+    {label:'Build 1 (Gifted)',data:Object.values(GIFTED),backgroundColor:'rgba(255,182,65,.55)',borderColor:amber,borderWidth:1},
+    {label:'Build 3 (No Gifted)',data:Object.values(SPECIAL),backgroundColor:'rgba(37,255,134,.45)',borderColor:green,borderWidth:1}
+  ]},
+  options:{plugins:{legend:{labels:{color:green}}},scales:{
+    y:{min:0,max:10,ticks:{color:dim},grid:{color:'rgba(37,255,134,.1)'}},
+    x:{ticks:{color:green},grid:{display:false}}}}
+});
+document.getElementById('specialBars').innerHTML=Object.entries(SPECIAL).map(([k,v])=>
+ `<div class="special-row"><span class="abbr">${k}</span><span class="bar"><span class="fill" style="width:${v*10}%"></span></span><span class="val">${v}</span></div>`).join('');
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

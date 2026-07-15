@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ghost — Extended Run Guide (Arroyo → Navarro)</title>
+<style>
+  :root{
+    --bg:#04120a; --bg2:#071c10; --panel:#0a2415; --line:#12492b;
+    --green:#25ff86; --green2:#18c765; --dim:#0f7a45; --amber:#ffb641; --red:#ff5a4d;
+    --text:#8dffbf; --mono:'Courier New',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#0b2a18 0%,var(--bg) 60%);color:var(--text);
+    font-family:var(--mono);line-height:1.55;padding:0 0 60px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,20,10,.28) 3px,rgba(0,0,0,0) 4px);}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{border-bottom:2px solid var(--green);margin:0 0 26px;padding:26px 20px 18px;
+    background:linear-gradient(180deg,rgba(37,255,134,.08),transparent);}
+  .tag{display:inline-block;border:1px solid var(--dim);color:var(--green2);padding:2px 10px;border-radius:3px;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:32px;color:var(--green);letter-spacing:2px;text-shadow:0 0 14px rgba(37,255,134,.5)}
+  h1 small{display:block;font-size:14px;color:var(--amber);letter-spacing:3px;margin-top:6px}
+  h2{color:var(--green);border-left:4px solid var(--green);padding-left:12px;margin:34px 0 14px;letter-spacing:1px;font-size:22px}
+  h3{color:var(--amber);margin:20px 0 6px;font-size:17px;letter-spacing:1px}
+  p{margin:8px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:10px 0;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:rgba(37,255,134,.1);color:var(--green);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .pill{display:inline-block;background:rgba(255,182,65,.12);border:1px solid var(--amber);color:var(--amber);
+    padding:2px 9px;border-radius:12px;font-size:12px;margin:2px 4px 2px 0}
+  .note{border-left:3px solid var(--amber);background:rgba(255,182,65,.06);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+  .danger{border-left:3px solid var(--red);background:rgba(255,90,77,.08)}
+  .win{border-left:3px solid var(--green);background:rgba(37,255,134,.07)}
+  .good{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  ul{margin:8px 0 8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+  .steps li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--bg2)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;
+    background:rgba(37,255,134,.15);border:1px solid var(--green);border-radius:50%;color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:bold}
+  nav{margin:0 0 6px;font-size:13px}
+  nav a{color:var(--green2);text-decoration:none;margin-right:14px;border-bottom:1px dotted var(--dim)}
+  nav a:hover{color:var(--green)}
+  .villagegrid{display:grid;grid-template-columns:80px 1fr;gap:0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--dim)}
+  .src{font-size:12px;color:var(--dim)}
+  .src a{color:var(--green2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="index.html">&#9664; All Builds</a><a href="build5_power_armor_rush.html">&#9664; The Ghost (stats)</a></nav>
+    <span class="tag">Extended Field Manual</span>
+    <h1>THE GHOST &mdash; RUN GUIDE<small>ARROYO &rarr; NAVARRO &bull; STEAL THE ADVANCED POWER ARMOR</small></h1>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="panel win">
+    <b class="good">The run in one line:</b> Temple &rarr; Arroyo (sharpen spear, free heals, cash) &rarr; Klamath (grab the <b>Scout Handbook</b>, cap Outdoorsman &amp; Sneak) &rarr; drive <b>~15 squares due south</b> to Navarro &rarr; talk past Chris &rarr; <b>trap door behind him</b> &rarr; northwest locker room &rarr; <b>Advanced Power Armor</b> &rarr; leave a tank. <span class="warn">No San Francisco, no Gecko, no Blue Pass Key required.</span>
+  </div>
+
+  <h2>&#128506; Where is Navarro? (map directions)</h2>
+  <div class="panel">
+    <p>Navarro sits <b>fifteen squares due south of Arroyo</b>, on the far <b>west coast</b>. Arroyo is already pinned to the northwest edge of the world map, so the trip is essentially <b>straight down</b> &mdash; hug the left (western) coastline and keep heading south. No meaningful left/right drift; if you slide west you hit ocean, if you drift too far east you leave the coast road.</p>
+    <svg viewBox="0 0 520 300" width="100%" style="max-width:520px;display:block;margin:6px auto;background:#06180d;border:1px solid var(--line);border-radius:6px">
+      <!-- ocean edge -->
+      <rect x="0" y="0" width="60" height="300" fill="rgba(37,120,255,.08)"/>
+      <line x1="60" y1="0" x2="60" y2="300" stroke="#1c6fb0" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="8" y="150" fill="#3a8fd0" font-size="10" font-family="Courier New" transform="rotate(-90 14,150)">PACIFIC / WEST COAST</text>
+      <!-- Arroyo -->
+      <circle cx="95" cy="40" r="7" fill="#25ff86"/>
+      <text x="108" y="38" fill="#25ff86" font-size="13" font-family="Courier New">ARROYO  (START)</text>
+      <text x="108" y="52" fill="#0f7a45" font-size="10" font-family="Courier New">far NW corner</text>
+      <!-- route arrow -->
+      <line x1="95" y1="50" x2="95" y2="205" stroke="#ffb641" stroke-width="2" stroke-dasharray="6 5"/>
+      <polygon points="95,215 90,203 100,203" fill="#ffb641"/>
+      <text x="112" y="130" fill="#ffb641" font-size="12" font-family="Courier New">~15 squares</text>
+      <text x="112" y="145" fill="#ffb641" font-size="12" font-family="Courier New">DUE SOUTH &darr;</text>
+      <!-- Navarro -->
+      <circle cx="95" cy="222" r="7" fill="#ff5a4d"/>
+      <text x="108" y="220" fill="#ff5a4d" font-size="13" font-family="Courier New">NAVARRO</text>
+      <text x="108" y="234" fill="#0f7a45" font-size="10" font-family="Courier New">Enclave coastal outpost</text>
+      <!-- SF reference -->
+      <circle cx="95" cy="275" r="5" fill="#4db8ff"/>
+      <text x="108" y="279" fill="#4db8ff" font-size="11" font-family="Courier New">San Francisco (further south — you skip it)</text>
+      <!-- landmass hint -->
+      <text x="330" y="150" fill="#0f7a45" font-size="10" font-family="Courier New" text-anchor="middle">(rest of New California — east)</text>
+    </svg>
+    <div class="note"><b class="warn">Marker caveat:</b> on a fresh install Navarro's icon only lights up after the San Francisco vertibird-plans job. You've done this before, so your setup clearly lets you land on the tile from memory &mdash; steer to that spot. If a given version refuses to let you enter, a 60-second word with Matthew in SF flips it on; everything else below is unchanged.</div>
+  </div>
+
+  <h2>&#9873; Before you leave: character readiness</h2>
+  <div class="panel">
+    <p>Full sheet on <a href="build5_power_armor_rush.html" style="color:var(--green)">The Ghost stat page</a>. Quick check before the trek:</p>
+    <ul>
+      <li><b>Traits:</b> Gifted + Small Frame &bull; <b>SPECIAL</b> ST 4 / PE 6 / EN 8 / CH 2 / IN 10 / AG 10 / LK 8</li>
+      <li><b>Tag skills:</b> <span class="pill">Outdoorsman</span> <span class="pill">Sneak</span> <span class="pill">Unarmed</span></li>
+      <li><b>Target before heading south:</b> Outdoorsman as high as possible (<b>90%+</b> ideal), Sneak <b>~80%+</b>. Take <b>Survivalist</b> (+25% Outdoorsman) at level 3.</li>
+      <li><b>Melee weapon in hand:</b> Sharpened Spear (Arroyo) and/or Spiked/Brass Knuckles &mdash; <b class="bad">Navarro has none to loot</b> (see the loot section).</li>
+      <li><b>Consumables:</b> Stimpaks, Healing Powder, a few Rad-X; rubber boots if you dip into the Toxic Caves.</li>
+    </ul>
+  </div>
+
+  <h2>&#127968; Village-by-village prep</h2>
+
+  <h3>1 &bull; Temple of Trials</h3>
+  <div class="panel">
+    <ul>
+      <li><b>Save constantly</b> &mdash; before scorpion packs, before disarming traps, before Cameron.</li>
+      <li>An <b>Unarmed/Melee</b> character clears this easily. Grab the <b>spear</b> and any loot.</li>
+      <li><b>Cameron</b> (final test) &mdash; three options: talk past him, sneak/lockpick past, or <b>fight him unarmed for 300 XP</b>. The fight is free XP for a puncher.</li>
+      <li><span class="warn">Bug note:</span> get <b>Cameron's training</b> before you talk to Hakunin at all, or you lose it.</li>
+    </ul>
+  </div>
+
+  <h3>2 &bull; Arroyo</h3>
+  <div class="panel">
+    <ul>
+      <li>Talk to the <b>Elder</b> for your quests, <b>Vic's Water Flask</b>, and <b>$152</b> (only if Intelligence &ge; 4 &mdash; you have 10, so you're fine).</li>
+      <li><b>Sharpen your spear:</b> ask <b>Mynoc</b> at the bridge about his spear (needs PE 6 &mdash; you have 6) &rarr; he sends you for <b>Flint</b>. Get it from aunt <b>Morlis</b> for <b>3 Healing Powder</b> (or barter/Speech). <b>Tip:</b> drop all your spears first, then Mynoc hands you a fresh one <i>and</i> sharpens it &mdash; you end up with two. The <b>Sharpened Spear</b> is a solid early melee weapon.</li>
+      <li><b>Hakunin</b> heals you to full and cures poison <b>for free, any time</b> &mdash; as long as your karma isn't negative. <b class="bad">Do not use Steal on the wandering villagers</b> (even a successful check with nothing taken tanks karma and can lock you out of Hakunin's heals).</li>
+      <li>Free XP/cash: <b>fix Feargus's well</b> (Repair, 100 XP, works at any skill), grab the <b>$100 in aunt Morlis' hut</b>, and clear <b>Hakunin's garden plants</b> / find <b>Nagor's dog Smoke</b>.</li>
+    </ul>
+  </div>
+
+  <h3>3 &bull; Klamath &mdash; the key stop</h3>
+  <div class="panel">
+    <ul>
+      <li><b class="good">Scout Handbook</b> &mdash; a kid in <b>Trapper Town</b> (east Klamath) carries one. <b>Steal it</b> (no penalty even if caught) and <b>read it early</b> to bump Outdoorsman &mdash; books stop helping once the skill passes ~91%, so don't wait.</li>
+      <li><b>Grind a few levels</b> on rats, geckos and scorpions so your tagged Outdoorsman &amp; Sneak skill-points land and you hit <b>level 3</b> for <b>Survivalist</b>. Dump points: Outdoorsman first, Sneak second.</li>
+      <li>Pick up cheap <b>Brass / Spiked Knuckles</b> from local merchants as your unarmed sidearm.</li>
+      <li><b>Optional companion:</b> Sulik is great melee muscle, but a low-level companion trips encounters and dies to patrols &mdash; <b>skip him for the stealth rush</b> (recruit later).</li>
+    </ul>
+  </div>
+
+  <h3>4 &bull; Optional detours (skip for pure speed)</h3>
+  <div class="panel">
+    <table>
+      <tr><th>Place</th><th>Why you might stop</th><th>Verdict for the rush</th></tr>
+      <tr><td>Toxic caves (N of Klamath)</td><td>Gecko XP + Gecko Skinning cash (rescue Smiley). Needs <b>rubber boots</b> for the sludge. The deep bunker is <b>late-game</b> (50 Lockpick / 60 Repair) &mdash; no early Power Fist here.</td><td class="warn">Optional XP/cash</td></tr>
+      <tr><td>The Den</td><td>Buy Stimpaks/Super Stimpaks, maybe a Power Fist from a merchant; free Vic for Repair.</td><td class="warn">Optional supplies</td></tr>
+      <tr><td>Gecko</td><td><b>Blue Pass Key</b> in the power plant (shelf by the yellow key).</td><td class="good">Skip &mdash; the trap door needs no key</td></tr>
+    </table>
+    <div class="note">The trap-door entrance behind Chris means you do <b>not</b> need the Blue Pass Key, so <b>Gecko is entirely optional</b>. Only fetch the key if you specifically want the deathclaw-door or vent-shaft routes.</div>
+  </div>
+
+  <h2>&#9760; The trek south &mdash; dodging Enclave patrols</h2>
+  <div class="panel">
+    <ul>
+      <li>With Outdoorsman high, most world-map encounters auto-avoid. <b>Save before every leg.</b></li>
+      <li>If a patrol or deathclaw loads anyway, <b>do not fight</b> &mdash; run to the encounter-map edge and exit (AG 10 gives you the movement). <b>Cautious Nature</b> makes enemies spawn farther, buying escape room.</li>
+      <li>Travel is faster (fewer encounter rolls) with the <b>Highwayman</b> car and along roads &mdash; both optional.</li>
+    </ul>
+  </div>
+
+  <h2>&#128272; Navarro &mdash; the heist, precisely</h2>
+  <div class="panel">
+    <ol class="steps">
+      <li><b>At the gas station, defuse Chris.</b> Tell him you're <b>"just looking around"</b> and he lets you pass. <b class="bad">Do NOT</b> ask about the Brotherhood or vertibird plans, and <b class="bad">do NOT</b> bring party members &mdash; either makes him suspicious. If he turns hostile, <b>kill him fast before he alerts the base</b>.</li>
+      <li><b>Take the trap door.</b> Inside the <b>shed behind Chris</b> is a trap door straight to the underground &mdash; the easiest entrance, and it needs <b>no Blue Pass Key</b>.</li>
+      <li><b>Go to the northwest locker room.</b> Underground, head northwest into the locker room. Inside: <b class="good">Advanced Power Armor</b> plus a pile of goodies including the <b>Blue Memory Module</b>, stimpaks and ammo. If you look like a recruit (no party, didn't spook Chris), the staff ignore you.</li>
+      <li><b>Suit up immediately.</b> Equip the <b>Advanced Power Armor</b>: <b>+4 ST</b> (your ST 4 &rarr; 8), the best damage resistance in the game, and heavy radiation resist. You are now a tank &mdash; and ST 8 means <b>Slayer</b> is unlocked later just by wearing this.</li>
+      <li><b>Leave.</b> Sneak back to the trap door and exit. Mission complete &mdash; you're armored decades ahead of schedule.</li>
+    </ol>
+  </div>
+
+  <h2>&#9876; About that "good melee/H2H weapon" at Navarro</h2>
+  <div class="panel danger">
+    <p><b class="bad">Navarro will not give you a melee weapon.</b> It's an Enclave base &mdash; the arsenal is <b>energy weapons and power armor</b>, not fists and blades. What's actually here:</p>
+    <ul>
+      <li><b class="good">Advanced Power Armor</b> &mdash; the real prize. Grab it.</li>
+      <li><b>Blue Memory Module</b> + stimpaks, ammo, misc gear in the locker room.</li>
+      <li>The legendary <b>YK42B Pulse Rifle</b> is an <i>energy</i> weapon and is <b>not looted here</b> &mdash; it's the <b>Brotherhood's reward in San Francisco</b> for handing in the vertibird plans (optional, and off-route for a melee run).</li>
+    </ul>
+    <p><b>So bring your own H2H weapon:</b> the <b>Sharpened Spear</b> (Melee) or <b>Spiked Knuckles</b> (Unarmed) you picked up early. Once you're in APA with ST 8, even those hit hard; upgrade to a <b>Power Fist &rarr; Mega Power Fist</b> afterward (New Reno, Sierra Army Depot, San Francisco) as you push toward Slayer.</p>
+  </div>
+
+  <h2>&#10022; Optional Navarro extras (only if you want them)</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Extra</th><th>How</th><th>Cost</th></tr>
+      <tr><td>Vertibird plans</td><td>Get the plan quest, ask a tech who holds them, then tell <b>Quincy</b> "a tech sent me" (blame <b>Raul</b> for their rivalry) &rarr; he opens the locker.</td><td>Turn in to BoS in SF &rarr; <b>Pulse Rifle + stat upgrades + ~25k XP</b></td></tr>
+      <tr><td>Tanker FOB</td><td>From the base Commander &mdash; Speech past his guard ("securing the tanker key"), or use the "cleaning crew" timing trick, then loot his locker.</td><td>Needed only for the endgame Oil Rig</td></tr>
+      <tr><td>K-9 companion</td><td>Get the quest from Dr. Schreber; take the K-9 Motivator behind Raul; use it on the dog.</td><td>A loyal robo-dog that won't alert the base</td></tr>
+    </table>
+    <p class="src">These pull you toward the San Francisco / full-game loop. For a clean armor heist, skip them &mdash; just take the APA and go.</p>
+  </div>
+
+  <h2>&#9654; After the heist</h2>
+  <div class="panel">
+    <p>Stop taking Outdoorsman perks. With APA on and ST 8, converge into the melee monster: <b>Bonus HtH Damage</b>, <b>Bonus HtH Attacks</b>, <b>Living Anatomy</b>, then <b>Slayer</b> at 24. Go buy a <b>Power Fist / Mega Power Fist</b>, recruit companions (Mentats to bump Charisma if needed), and the rest of the wasteland is trivial &mdash; you skipped forty levels of gear progression in one afternoon.</p>
+  </div>
+
+  <footer>
+    Fallout 2 field manual &bull; The Ghost run guide &bull; generated for Paolo<br>
+    <span class="src">Sources: Nearly Ultimate Fallout 2 Guide (lemmings19) &bull; GameBanshee Navarro &bull; Fallout Wiki: Navarro, Toxic caves, Blue Pass Key, Scout Handbook.</span>
+  </footer>
+</div>
+</body>
+</html>
