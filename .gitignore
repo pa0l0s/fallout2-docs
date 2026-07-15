@@ -1,3 +1,4 @@
 .fuse_hidden*
 **/.fuse_hidden*
 *.zip
+*.tar.gz
