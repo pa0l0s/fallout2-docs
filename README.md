@@ -24,7 +24,7 @@ Fallout2/
 │  └─ pl/                     ← Polish pages (same filenames)
 ├─ docker-compose.yml         ← nginx:alpine serving ./site on 127.0.0.1:8085
 ├─ nginx-static.conf          ← config for the container above
-└─ nginx-reverse-proxy.conf   ← server block for YOUR host nginx (fallout.swoojeff.online)
+└─ nginx-reverse-proxy.conf   ← server block for YOUR host nginx (fallout2.swwojeff.online)
 ```
 
 Only the `site/` folder + `docker-compose.yml` + `nginx-static.conf` need to go
@@ -43,11 +43,11 @@ on the server. The reverse-proxy block goes into your existing nginx.
 ## Deploy (5 steps)
 
 1. **Copy** `site/`, `docker-compose.yml` and `nginx-static.conf` to your server,
-   e.g. `/opt/fallout-builds/`.
+   e.g. `/opt/fallout2-docs/`.
 
 2. **Start the container:**
    ```bash
-   cd /opt/fallout-builds
+   cd /opt/fallout2-docs
    docker compose up -d
    # sanity check on the host:
    curl -I http://127.0.0.1:8085/en/index.html   # expect: 200 OK
@@ -55,7 +55,7 @@ on the server. The reverse-proxy block goes into your existing nginx.
    ```
 
 3. **Add the reverse-proxy server block.** Copy `nginx-reverse-proxy.conf` into
-   your host nginx (e.g. `/etc/nginx/sites-available/fallout.swoojeff.online`,
+   your host nginx (e.g. `/etc/nginx/sites-available/fallout2.swwojeff.online`,
    then symlink into `sites-enabled/`, or drop it in `conf.d/`). Point the two
    `ssl_certificate*` lines at the cert you already use for `swoojeff.online`
    (a Cloudflare **Origin Certificate** is ideal). Then:
@@ -69,10 +69,10 @@ on the server. The reverse-proxy block goes into your existing nginx.
      Leave it **Proxied** (orange cloud) so Cloudflare fronts and caches it.
    - **SSL/TLS mode:** use **Full (Strict)** with the Origin Certificate on nginx
      (matches best practice; reuse whatever mode your main domain already uses).
-   - `fallout.swoojeff.online` is a first-level subdomain, so it's covered by
+   - `fallout2.swwojeff.online` is a first-level subdomain, so it's covered by
      Cloudflare's free universal SSL — no extra cert needed on the edge.
 
-5. **Test:** open `https://fallout.swoojeff.online` — a Polish browser lands on
+5. **Test:** open `https://fallout2.swwojeff.online` — a Polish browser lands on
    `/pl/`, everyone else on `/en/`, and the top-right **EN | PL** switch flips
    between them.
 
@@ -89,9 +89,10 @@ dashboard, or add a Cache Rule that bypasses cache for `*.html`.
 If your reverse proxy is itself a container (e.g. nginx-proxy, Traefik, or your
 own nginx in Docker), delete the `ports:` block in `docker-compose.yml`,
 uncomment the `networks:` blocks, attach both to the same external network, and
-`proxy_pass http://fallout-builds:80;` instead of `127.0.0.1:8085`.
+`proxy_pass http://fallout2-docs:80;` instead of `127.0.0.1:8085`.
 
 ## Credit
 
 Build advice references **The Nearly Ultimate Fallout 2 Guide** by lemmings19 —
 <https://lemmings19.github.io/fallout-2-walkthrough/> — linked from every page.
+

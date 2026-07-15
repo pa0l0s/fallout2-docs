@@ -5,18 +5,18 @@
 # by the container itself.
 
 services:
-  fallout-builds:
+  fallout2-docs:
     image: nginx:1.27-alpine
-    container_name: fallout-builds
+    container_name: fallout2-docs
     restart: unless-stopped
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx-static.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
-      - "127.0.0.1:8085:80"
+      - "8085:80"
     # If your reverse proxy is itself a docker container on a shared network,
     # delete the "ports" block above and uncomment the network block below,
-    # then proxy_pass to http://fallout-builds:80 from that proxy.
+    # then proxy_pass to http://fallout2-docs:80 from that proxy.
     #
     # networks:
     #   - proxy
@@ -24,3 +24,4 @@ services:
 # networks:
 #   proxy:
 #     external: true
+
