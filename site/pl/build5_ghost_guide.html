@@ -63,7 +63,7 @@
 <div class="wrap">
 
   <div class="panel win">
-    <b class="good">Bieg w jednym zdaniu:</b> Temple &rarr; Arroyo (naostrz spear, darmowe leczenie, gotówka) &rarr; Klamath (zgarnij <b>Scout Handbook</b>, wymaksuj Outdoorsman i Sneak) &rarr; jedź <b>~15 pól prosto na południe</b> do Navarro &rarr; przegadaj Chrisa &rarr; <b>klapa za nim</b> &rarr; szatnia na północnym zachodzie &rarr; <b>Advanced Power Armor</b> &rarr; wyjdź jako tank. <span class="warn">Bez San Francisco, bez Gecko, bez Blue Pass Key.</span>
+    <b class="good">Bieg w jednym zdaniu:</b> Temple &rarr; Arroyo &rarr; Klamath (zgarnij <b>Scout Handbook</b>, wymaksuj Outdoorsman i Sneak) &rarr; na południe do wybrzeża &rarr; <b>San Francisco: weź od Matthew zlecenie na plany vertibirda</b> (to <b>odkrywa</b> Navarro) &rarr; jedź do Navarro (~15 pól na południe od Arroyo) &rarr; przegadaj Chrisa &rarr; <b>klapa za nim</b> &rarr; szatnia na północnym zachodzie &rarr; <b>Advanced Power Armor</b>. <span class="warn">San Francisco jest konieczne, by odkryć Navarro; Gecko i Blue Pass Key nie.</span>
   </div>
 
   <h2>&#128506; Gdzie jest Navarro? (kierunki na mapie)</h2>
@@ -86,10 +86,18 @@
       <text x="108" y="220" fill="#ff5a4d" font-size="13" font-family="Courier New">NAVARRO</text>
       <text x="108" y="234" fill="#0f7a45" font-size="10" font-family="Courier New">przybrzeżny posterunek Enclave</text>
       <circle cx="95" cy="275" r="5" fill="#4db8ff"/>
-      <text x="108" y="279" fill="#4db8ff" font-size="11" font-family="Courier New">San Francisco (dalej na południe — pomijasz)</text>
+      <text x="108" y="279" fill="#4db8ff" font-size="11" font-family="Courier New">San Francisco (najpierw odkryj tu Navarro!)</text>
       <text x="330" y="150" fill="#0f7a45" font-size="10" font-family="Courier New" text-anchor="middle">(reszta Nowej Kalifornii — wschód)</text>
     </svg>
-    <div class="note"><b class="warn">Zastrzeżenie o znaczniku:</b> na świeżej instalacji ikona Navarro zapala się dopiero po wzięciu zlecenia na plany vertibirda w San Francisco. Robiłeś to już wcześniej, więc Twoja wersja pozwala trafić na to pole z pamięci &mdash; kieruj się w to miejsce. Jeśli dana wersja nie pozwala wejść, 60-sekundowa rozmowa z Matthew w SF to włącza; reszta poniżej bez zmian.</div>
+    <div class="note"><b class="warn">Przeczytaj najpierw:</b> znacznik Navarro pojawia się <b>dopiero po</b> wzięciu w San Francisco zlecenia na plany vertibirda &mdash; chodzenie po pustym polu nic nie daje (to błąd do uniknięcia; pełny fix w następnej sekcji). Mapa powyżej pokazuje, gdzie Navarro ląduje <i>po odkryciu</i>: ~15 pól prosto na południe od Arroyo.</div>
+  </div>
+
+  <h2 style="border-color:var(--red)">&#9888; Krok 0 &mdash; najpierw odkryj Navarro (obowiązkowe)</h2>
+  <div class="panel danger">
+    <p><b class="bad">To pułapka, w którą wpada każdy &mdash; łącznie z wcześniejszą wersją tego przewodnika.</b> Navarro to mała lokacja typu "baza" i gra <b>nie</b> umieszcza jej na mapie świata, dopóki nie odkryje jej quest. <b>Chodzenie po pustym polu nic nie daje.</b> Nie ma obejścia; musisz raz odpalić odkrycie.</p>
+    <p><b class="good">Najszybsze odkrycie &mdash; Matthew (Brotherhood of Steel), San Francisco.</b> Stoi na widoku po południowo-zachodniej stronie Chinatown w SF. Pogadaj z nim i przyjmij <b>"Get the vertibird plans"</b> &mdash; bez wstępowania do frakcji, bez wymagań, bez walki, bez testu skilla. W chwili przyjęcia <b>Navarro pojawia się 15 pól na południe od Arroyo</b>. (<b>Ken Lee</b> u Shi daje to samo zlecenie jako zapas; wersja Hubologists każe najpierw dołączyć, więc jest wolniejsza. Bonus: oddanie planów Brotherhood później to ~20 000 XP + Pulse Rifle.)</p>
+    <p><b class="warn">Dotarcie do San Francisco to łatwa część.</b> SF to duża lokacja typu "miasto", więc jego zielone kółko <b>pojawia się samo</b>, gdy tylko zejdziesz na południowo-zachodnie wybrzeże &mdash; <b>nie</b> odkrywasz go przez łańcuch miast. Po prostu idź <b>na południe / południowy wschód z Arroyo do wybrzeża</b>, unikając spotkań wymaksowanym Outdoorsman, a SF się pojawi. Bez samochodu; cała podróż jest wykonalna na <b>1&ndash;3 poziomie prawie bez wymuszonej walki</b> &mdash; jedynym realnym zagrożeniem są losowe patrole Enclave, których unikasz.</p>
+    <div class="note"><b>Poprawiona trasa:</b> Arroyo &rarr; na południe do SW wybrzeża &rarr; <b>San Francisco</b> (pogadaj z Matthew, przyjmij zlecenie) &rarr; Navarro jest teraz na mapie &rarr; jedź do niego (~15 pól na południe od Arroyo). San Francisco to jedyny nieunikniony przystanek, ale to 30-sekundowa rozmowa &mdash; nic więcej tam nie musisz robić.</div>
   </div>
 
   <h2>&#9873; Zanim ruszysz: gotowość postaci</h2>
@@ -176,6 +184,26 @@
       <li>Legendarny <b>YK42B Pulse Rifle</b> to broń <i>energetyczna</i> i <b>nie zgarniasz go tutaj</b> &mdash; to <b>nagroda Brotherhood w San Francisco</b> za oddanie planów vertibirda (opcjonalne i poza trasą buildu melee).</li>
     </ul>
     <p><b>Przynieś więc własną broń wręcz:</b> <b>Sharpened Spear</b> (Melee) albo <b>Spiked Knuckles</b> (Unarmed) zgarnięte wcześnie. W APA z ST 8 nawet one biją mocno; przesiądź się na <b>Power Fist &rarr; Mega Power Fist</b> później (New Reno, Sierra Army Depot, San Francisco), gdy będziesz szedł po Slayera.</p>
+  </div>
+
+  <h2>&#128717; Zakupy w San Francisco (zrób to przy okazji)</h2>
+  <div class="panel">
+    <p>I tak jesteś w San Francisco, by odkryć Navarro (Krok 0), a w samym Navarro <b>nie ma broni wręcz do zgarnięcia</b> &mdash; więc to tutaj się wyposażasz. <b>Chinatown</b> w SF ma najlepiej zaopatrzone sklepy w grze. Przynieś capsy: najpierw <b>sprzedaj wszystko, co zlootowałeś po drodze na południe</b>, bo przy Small Frame Twój udźwig jest na tym poziomie mocno ograniczony.</p>
+    <table>
+      <tr><th>Kupiec</th><th>Gdzie</th><th>Przydatny towar dla melee Ghosta</th></tr>
+      <tr><td><b>Red 888 Guns</b> &mdash; Mai Da Chiang</td><td>Chinatown (budynek na SW)</td><td><b class="good">Power Fist</b> i <b class="good">Mega Power Fist</b>, <b>Super Sledge</b>, Spiked Knuckles; <b>Combat Armor</b>, <b>Metal Armor</b>, Combat/Metal Armor Mk II. Wysokie ceny, restock co 2&ndash;4 dni.</td></tr>
+      <tr><td><b>Flying Dragon 8</b> &mdash; Lao Chou</td><td>Chinatown (sklep ogólny)</td><td>Stimpaki, <b>Super Stimpaki</b>, <b>Buffout</b>, <b>Mentats</b>, RadAway/Rad-X, Healing Powder, First Aid Kit/Doctor's Bag, książki do skilli.</td></tr>
+      <tr><td><b>Brotherhood Outpost</b> &mdash; Matt</td><td>Chinatown, SW</td><td class="warn">Broń energetyczna i sprzęt klasy power armor &mdash; ale asortyment <b>otwiera się dopiero po oddaniu planów vertibirda</b>. Nic pod melee.</td></tr>
+    </table>
+    <h3>Co kupić dla Ghosta (unarmed)</h3>
+    <ul>
+      <li><b class="good">Power Fist &rarr; Mega Power Fist</b> (Red 888 Guns) &mdash; <b>główny wybór.</b> To najlepsza broń unarmed w grze, a SF to najwcześniejsze pewne miejsce, gdzie po prostu ją kupisz. Weź teraz Power Fista; przesiądź się na Mega Power Fista, gdy Cię będzie na niego stać.</li>
+      <li><b>Super Stimpaki / Stimpaki</b> (Flying Dragon 8) &mdash; leczenie na wypad do Navarro i na wszystko później.</li>
+      <li><b>Buffout</b> (Flying Dragon 8) &mdash; opcjonalnie, tymczasowo <b>+2 ST</b>; przydatne, by wskoczyć w perki bramkowane ST odrobinę wcześniej (kumuluje się z +4 ST z APA później).</li>
+      <li><b>Mentats</b> (Flying Dragon 8) &mdash; tymczasowo +CH do rekrutacji towarzyszy, +IN do testów w dialogach.</li>
+      <li><b>Pancerz przejściowy</b> (Red 888 Guns) &mdash; <b>Combat Armor</b> albo <b>Metal Armor</b>, jeśli chcesz osłony, zanim ukradniesz Advanced Power Armor w Navarro. Opcjonalne &mdash; cały sens tego rushu to przeskoczyć od razu do APA.</li>
+    </ul>
+    <div class="note"><b>Uwaga:</b> capsów jest na tym poziomie mało, więc sprzedaj loot, żeby uzbierać na Power Fista. Asortyment <b>Brotherhood</b> odblokowuje się <b>dopiero po</b> oddaniu planów vertibirda. <b>Ripper</b> i <b>Wakizashi Blade</b> <b class="bad">nie</b> są sprzedawane w SF (Ripper kupujesz w New Reno; Wakizashi to rzadki znajdź z losowego spotkania). A siłownie <b>Dragon / Lo Pan</b> tutaj <b>trenują</b> Unarmed (+5%/sesja), a nie sprzedają &mdash; patrz "Trenowanie Unarmed za darmo" poniżej.</div>
   </div>
 
   <h2>&#10022; Opcjonalne bonusy z Navarro (tylko jeśli chcesz)</h2>
